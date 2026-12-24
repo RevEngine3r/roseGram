@@ -5,7 +5,8 @@
 1. **sync** — fetches `NextAlone/Nagram@main` as `upstream`; if the tip is not yet an
    ancestor of `main` it merges it (identity `RevEngine3r`) and pushes. Conflicts abort the
    merge and fail the run (the fork's own fixes stay intact; re-run after a manual merge).
-   Pushes made with the workflow `GITHUB_TOKEN` do not re-trigger `release.yml`.
+   The inherited `release.yml` was reduced to `workflow_dispatch` only on 2026-12-24,
+   so pushes no longer build twice (it remains available for manual runs).
 2. **build** — arm64-v8a only (`NATIVE_TARGET`), mirrors `release.yml` env (JDK 17, NDK
    27.2.12479018, ccache) but signs with the production key restored from secrets, and stamps
    `APP_BUILD_TIMESTAMP` (drives same-versionCode update comparison).

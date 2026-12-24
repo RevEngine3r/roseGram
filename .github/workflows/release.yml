@@ -1,12 +1,6 @@
 name: Release Build
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - '**.md'
-      - '.github/**'
-      - '!.github/workflows/release.yml'
+  # Pushes are handled by upstream-release.yml; this stays for manual runs.
   workflow_dispatch:
     inputs:
       upload:
