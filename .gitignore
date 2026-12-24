@@ -35,3 +35,5 @@ bin/scripts/release.env
 # reference app clones and scratch build logs — never commit
 /examples/
 *.log
+
+.wrangler/

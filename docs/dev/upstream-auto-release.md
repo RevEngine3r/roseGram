@@ -53,11 +53,35 @@ message as `#updatetest{json}` (same as Nagram's own pipeline). The document's
 *caption* is what the popup shows as changelog (Telegram copies caption into
 `message.message`).
 
-Bot API note: bots upload documents up to 50 MB only, so the workflow first creates
-the GitHub Release and sends the **release asset URL** to `sendDocument`; Telegram
-re-hosts the APK in the channel. This requires the repo to stay **public** — verified
-public on 2026-12-24.
+Bot API note: the old assumption "send the release asset URL to `sendDocument`,
+Telegram re-hosts it" turned out **false** — see the findings section below for
+why the APK is uploaded over MTProto (Pyrogram) instead.
 
 Network note: from the user's PC, Telegram API calls must use
 `socks5h://127.0.0.1:2080`; GitHub and the CI runners stay direct. Never add the
 proxy to workflows.
+
+## Getting the 55 MB APK into the channel (findings, 2026-12-24)
+
+`api.telegram.org` cannot deliver the release APK as a bot, verified exhaustively:
+
+- Multipart bot uploads cap at **50 MB** (arm64 APK = 58,168,304 bytes).
+- URL-based `sendDocument` (2 GB fetch budget) fails with
+  `failed to get HTTP URL content` for GitHub **and for every non-media file**:
+  `.py`, `.txt`, `.tar.gz`, `.apk` all rejected on multiple live hosts
+  (jsDelivr serves the *same* URL fine for `.png` but not `.py`), while
+  `.jpg/.png/.mp3` succeed. It is a Bot-API-side **file-type gate** (anti-malware),
+  not host blocking or size — a Cloudflare streaming mirror of the release asset
+  (`bin/scripts/github_mirror_worker.js`, deployed at
+  `https://gh-mirror.ta98.workers.dev`) returns a perfect 200/content-length and
+  Telegram *still* refuses `.apk`. The mirror therefore stays unused for CI.
+
+**Working solution:** raw MTProto with the plain bot token via the TeamPGM
+pyrogram fork (already pinned in `bin/scripts/requirements.txt`) —
+`bin/scripts/post_apk_to_channel.py <apk> <chat_id> <caption>` prints the new
+document message id on stdout. Bot-token logins still need API credentials
+(`TELEGRAM_APP_ID`/`TELEGRAM_APP_HASH`, taken from the `LOCAL_PROPERTIES`-derived
+`local.properties` in CI). The protocol limit is the ~2 GB user upload budget;
+tested live: the 58 MB upload landed in the channel (diagnostic test messages
+4–9 were removed afterwards). The `#updatetest{json}` text message still goes
+through the Bot API `sendMessage` — text is unaffected by the gate.

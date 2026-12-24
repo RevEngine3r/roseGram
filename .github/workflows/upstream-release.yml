@@ -152,18 +152,22 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.ROSEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.ROSEGRAM_CHANNEL_ID }}
-          ASSET_URL: ${{ steps.gh_release.outputs.asset }}
         run: |
           set -euo pipefail
           if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
             echo "::notice::ROSEGRAM_BOT_TOKEN or ROSEGRAM_CHANNEL_ID not set, skipped channel post."
             exit 0
           fi
+          # api.telegram.org cannot deliver the APK: 50 MB multipart cap for bots,
+          # and its URL fetcher rejects non-media extensions on any host (verified
+          # 2026-12-24), so the document goes over raw MTProto with the bot token.
+          python3 -m pip install -q -r bin/scripts/requirements.txt
+          export ROSEGRAM_BOT_TOKEN="$BOT_TOKEN"
+          export TELEGRAM_APP_ID="$(sed -n 's/^TELEGRAM_APP_ID=//p' local.properties)"
+          export TELEGRAM_APP_HASH="$(sed -n 's/^TELEGRAM_APP_HASH=//p' local.properties)"
+          DOC_ID=$(python3 bin/scripts/post_apk_to_channel.py "$APK" "$CHAT_ID" \
+            "RoseGram ${{ steps.ver.outputs.version }} (${{ steps.ver.outputs.build }}) arm64-v8a")
           API="https://api.telegram.org/bot${BOT_TOKEN}"
-          # The APK document first so its message id can go into the metadata.
-          RESP=$(curl -sf "$API/sendDocument" -F chat_id="$CHAT_ID" -F document="$ASSET_URL" \
-            -F caption="RoseGram ${{ steps.ver.outputs.version }} (${{ steps.ver.outputs.build }}) arm64-v8a")
-          DOC_ID=$(echo "$RESP" | jq -r '.result.message_id')
           # url stays empty so the popup offers in-channel APK download.
           JSON=$(jq -nc \
             --arg v "${{ steps.ver.outputs.version }} (${{ steps.ver.outputs.build }})" \

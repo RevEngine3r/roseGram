@@ -1,0 +1,3 @@
+name = "gh-mirror"
+main = "github_mirror_worker.js"
+compatibility_date = "2026-12-24"
