@@ -39,6 +39,7 @@ import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.BuildVars
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.LocaleController
+import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
@@ -46,7 +47,11 @@ import org.telegram.messenger.TelegramQRCodeWriter
 import org.telegram.messenger.browser.Browser
 import tw.nekomimi.nekogram.ui.BottomBuilder
 import tw.nekomimi.nekogram.utils.AlertUtil.showToast
+import java.io.BufferedReader
 import java.io.File
+import java.io.InputStreamReader
+import java.net.HttpURLConnection
+import java.net.URL
 
 
 object ProxyUtil {
@@ -314,6 +319,24 @@ object ProxyUtil {
 
         val text = (ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.text?.toString()
 
+        if (extractProxyLinks(text).isNotEmpty()) {
+
+            val added = importProxiesFromText(text)
+
+            if (added > 0) {
+
+                AlertUtil.showSimpleAlert(ctx, LocaleController.getString(R.string.ImportedProxies) + "\n\n" + added)
+
+            } else {
+
+                showToast(LocaleController.getString(R.string.NoNewProxiesFound))
+
+            }
+
+            return
+
+        }
+
         val proxies = mutableListOf<SharedConfig.ProxyInfo>()
 
         var error = false
@@ -407,5 +430,168 @@ object ProxyUtil {
         }
         val regV6 = Regex("^((?:[0-9A-Fa-f]{1,4}))?((?::[0-9A-Fa-f]{1,4}))*::((?:[0-9A-Fa-f]{1,4}))?((?::[0-9A-Fa-f]{1,4}))*|((?:[0-9A-Fa-f]{1,4}))((?::[0-9A-Fa-f]{1,4})){7}$")
         return regV6.matches(addr)
+    }
+
+    private val PROXY_LINK_REGEX = Regex(
+        "(?:tg://(?:proxy|socks|webproxy)|tg:(?:proxy|socks|webproxy)|https?://(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:proxy|socks|webproxy))\\?[^\\s)\\]\"'<>]+"
+    )
+
+    @JvmStatic
+    fun extractProxyLinks(text: String?): List<String> {
+        if (text.isNullOrEmpty()) return emptyList()
+        return PROXY_LINK_REGEX.findAll(text).map { it.value }.distinct().toList()
+    }
+
+    @JvmStatic
+    fun parseProxyLinks(links: List<String>): List<SharedConfig.ProxyInfo> {
+        val result = ArrayList<SharedConfig.ProxyInfo>()
+        for (link in links) {
+            runCatching {
+                val info = SharedConfig.ProxyInfo.fromUrl(link)
+                if (info.settings != null && info.settings.isValid) {
+                    result.add(info)
+                }
+            }
+        }
+        return result
+    }
+
+    @JvmStatic
+    fun importProxiesFromText(text: String?): Int {
+        val candidates = parseProxyLinks(extractProxyLinks(text))
+        if (candidates.isEmpty()) return 0
+        SharedConfig.loadProxyList()
+        var added = 0
+        for (info in candidates) {
+            var exists = false
+            for (existing in SharedConfig.proxyList) {
+                if (existing.settings == info.settings) {
+                    exists = true
+                    break
+                }
+            }
+            if (exists) continue
+            SharedConfig.addProxy(info)
+            added++
+        }
+        if (added > 0) {
+            UIUtil.runOnUIThread {
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged)
+            }
+        }
+        return added
+    }
+
+    private const val SUB_PREFS_KEY = "proxy_sub_urls"
+    private const val MAX_SUB_TEXT = 3 * 1024 * 1024
+
+    private fun subPreferences() =
+        MessagesController.getGlobalMainSettings()
+
+    @JvmStatic
+    fun getSubscriptions(): MutableList<String> {
+        val raw = subPreferences().getString(SUB_PREFS_KEY, "") ?: ""
+        return raw.split('\n').map { it.trim() }.filter { it.isNotEmpty() }.toMutableList()
+    }
+
+    @JvmStatic
+    fun addSubscription(url: String) {
+        val list = getSubscriptions()
+        val clean = url.trim()
+        if (clean.isEmpty() || list.contains(clean)) return
+        list.add(clean)
+        subPreferences().edit().putString(SUB_PREFS_KEY, list.joinToString("\n")).apply()
+    }
+
+    @JvmStatic
+    fun removeSubscription(url: String) {
+        val list = getSubscriptions()
+        if (list.remove(url.trim())) {
+            subPreferences().edit().putString(SUB_PREFS_KEY, list.joinToString("\n")).apply()
+        }
+    }
+
+    @JvmStatic
+    fun fetchText(url: String, onDone: (String?, Throwable?) -> Unit) {
+        Thread {
+            try {
+                val conn = URL(url).openConnection() as HttpURLConnection
+                conn.connectTimeout = 15000
+                conn.readTimeout = 20000
+                conn.instanceFollowRedirects = true
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0")
+                try {
+                    val code = conn.responseCode
+                    if (code < 200 || code >= 300) {
+                        onDone(null, Exception("HTTP $code"))
+                        return@Thread
+                    }
+                    val sb = StringBuilder()
+                    conn.inputStream.bufferedReader().use { reader ->
+                        val buf = CharArray(8192)
+                        var n = reader.read(buf)
+                        while (n > 0) {
+                            sb.append(buf, 0, n)
+                            if (sb.length > MAX_SUB_TEXT) break
+                            n = reader.read(buf)
+                        }
+                    }
+                    onDone(sb.toString(), null)
+                } finally {
+                    conn.disconnect()
+                }
+            } catch (e: Throwable) {
+                FileLog.e(e)
+                onDone(null, e)
+            }
+        }.start()
+    }
+
+    @JvmStatic
+    fun updateSubscriptions(ctx: Activity, urls: List<String>) {
+        if (urls.isEmpty()) {
+            showToast(LocaleController.getString(R.string.NoProxySubscriptions))
+            return
+        }
+        var cancelled = false
+        val dialog = android.app.AlertDialog.Builder(ctx)
+            .setTitle(LocaleController.getString(R.string.ProxySubscriptions))
+            .setMessage(LocaleController.getString(R.string.UpdatingSubscriptions))
+            .setNegativeButton(LocaleController.getString(R.string.Cancel)) { _, _ -> cancelled = true }
+            .setCancelable(false)
+            .show()
+        var index = 0
+        var totalAdded = 0
+        var failures = 0
+        lateinit var step: () -> Unit
+        step = {
+            if (!cancelled) {
+                if (index >= urls.size) {
+                    dialog.dismiss()
+                    if (urls.size == 1 && failures > 0) {
+                        showToast(LocaleController.getString(R.string.ProxySubscriptionFailed))
+                    } else if (totalAdded == 0) {
+                        showToast(LocaleController.getString(R.string.NoNewProxiesFound))
+                    } else {
+                        showToast(LocaleController.getString(R.string.ImportedProxies) + ": " + totalAdded)
+                    }
+                } else {
+                    val url = urls[index]
+                    dialog.setMessage(LocaleController.getString(R.string.UpdatingSubscriptions) + " (${index + 1}/${urls.size}):\n$url")
+                    fetchText(url) { text, error ->
+                        UIUtil.runOnUIThread {
+                            if (error == null && text != null) {
+                                totalAdded += importProxiesFromText(text)
+                            } else {
+                                failures++
+                            }
+                            index++
+                            step()
+                        }
+                    }
+                }
+            }
+        }
+        step()
     }
 }

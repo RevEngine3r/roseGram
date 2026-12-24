@@ -94,6 +94,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
     private int currentConnectionState;
 
+    // na: test-and-clean flow state
+    private boolean cleanupAfterChecks;
+    private final ArrayList<SharedConfig.ProxyInfo> cleanupPending = new ArrayList<>();
+
     private boolean useProxySettings;
 
     private int rowCount;
@@ -432,6 +436,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private final static int na_menu_retest_ping = 1004;
     private final static int na_menu_delete_all = 1005;
     private final static int na_menu_delete_unavailable = 1006;
+    private final static int na_menu_add_subscription = 1007;
+    private final static int na_menu_update_subscriptions = 1008;
+    private final static int na_menu_manage_subscriptions = 1009;
+    private final static int na_menu_test_and_clean = 1010;
 
     @Override
     public View createView(Context context) {
@@ -502,6 +510,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         }
                     });
         });
+        otherItem.addSubItem(na_menu_add_subscription, LocaleController.getString(R.string.AddProxySubscription)).setOnClickListener((v) -> showAddSubscriptionDialog());
+        otherItem.addSubItem(na_menu_update_subscriptions, LocaleController.getString(R.string.UpdateProxySubscriptions)).setOnClickListener((v) -> ProxyUtil.updateSubscriptions(getParentActivity(), ProxyUtil.getSubscriptions()));
+        otherItem.addSubItem(na_menu_manage_subscriptions, LocaleController.getString(R.string.ManageProxySubscriptions)).setOnClickListener((v) -> showManageSubscriptionsDialog());
+        otherItem.addSubItem(na_menu_test_and_clean, LocaleController.getString(R.string.TestAndCleanProxies)).setOnClickListener((v) -> startTestAndClean());
 
         listAdapter = new ListAdapter(context);
 
@@ -817,6 +829,103 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         }
     }
 
+    private void showAddSubscriptionDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setTitle(getString(R.string.AddProxySubscription));
+        android.widget.EditText input = new android.widget.EditText(getParentActivity());
+        input.setHint(getString(R.string.ProxySubscriptionUrlHint));
+        input.setSingleLine(true);
+        builder.setView(input);
+        builder.setPositiveButton(getString(R.string.OK), (dialog, which) -> {
+            String url = input.getText().toString().trim();
+            if (url.isEmpty()) {
+                return;
+            }
+            ProxyUtil.addSubscription(url);
+            ProxyUtil.updateSubscriptions(getParentActivity(), Collections.singletonList(url));
+        });
+        builder.setNegativeButton(getString(R.string.Cancel), null);
+        showDialog(builder.create());
+    }
+
+    private void showManageSubscriptionsDialog() {
+        ArrayList<String> subs = new ArrayList<>(ProxyUtil.getSubscriptions());
+        if (subs.isEmpty()) {
+            AlertUtil.showToast(LocaleController.getString(R.string.NoProxySubscriptions));
+            return;
+        }
+        String[] items = subs.toArray(new String[0]);
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(getParentActivity());
+        builder.setTitle(getString(R.string.ManageProxySubscriptions));
+        builder.setItems(items, (dialog, which) -> ProxyUtil.updateSubscriptions(getParentActivity(), Collections.singletonList(items[which])));
+        builder.setNeutralButton(getString(R.string.Delete), (dialog, which) -> showDeleteSubscriptionsDialog(items));
+        builder.setNegativeButton(getString(R.string.Close), null);
+        showDialog(builder.create());
+    }
+
+    private void showDeleteSubscriptionsDialog(String[] items) {
+        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(getParentActivity());
+        builder.setTitle(getString(R.string.ManageProxySubscriptions));
+        boolean[] chosen = new boolean[items.length];
+        builder.setMultiChoiceItems(items, null, (dialog, which, checked) -> chosen[which] = checked);
+        builder.setPositiveButton(getString(R.string.Delete), (dialog, which) -> {
+            for (int a = 0; a < items.length; a++) {
+                if (chosen[a]) {
+                    ProxyUtil.removeSubscription(items[a]);
+                }
+            }
+        });
+        builder.setNegativeButton(getString(R.string.Cancel), null);
+        showDialog(builder.create());
+    }
+
+    private void startTestAndClean() {
+        AlertUtil.showConfirm(getParentActivity(),
+                LocaleController.getString(R.string.TestAndCleanProxies),
+                LocaleController.getString(R.string.TestAndCleanProxiesAbout),
+                R.drawable.proxy_check, LocaleController.getString(R.string.Delete), true, () -> {
+                    if (proxyList.isEmpty()) {
+                        return;
+                    }
+                    cleanupPending.clear();
+                    cleanupAfterChecks = true;
+                    for (SharedConfig.ProxyInfo info : proxyList) {
+                        cleanupPending.add(info);
+                        info.checking = true;
+                        ConnectionsManager.getInstance(currentAccount).checkProxy(info.settings, time -> AndroidUtilities.runOnUIThread(() -> {
+                            info.availableCheckTime = SystemClock.elapsedRealtime();
+                            info.checking = false;
+                            if (time == -1) {
+                                info.available = false;
+                                info.ping = 0;
+                            } else {
+                                info.ping = time;
+                                info.available = true;
+                            }
+                            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxyCheckDone, info);
+                        }));
+                    }
+                });
+    }
+
+    private void finishTestAndClean() {
+        int removed = 0;
+        for (SharedConfig.ProxyInfo info : new ArrayList<>(proxyList)) {
+            if (!info.checking && !info.available) {
+                SharedConfig.deleteProxy(info);
+                removed++;
+            }
+        }
+        if (SharedConfig.currentProxy == null) {
+            useProxySettings = false;
+        }
+        updateRows(true);
+        if (listAdapter != null) {
+            listAdapter.clearSelected();
+        }
+        AlertUtil.showToast(LocaleController.formatString(R.string.RemovedUnavailableProxies, removed));
+    }
+
     @Override
     protected void onDialogDismiss(Dialog dialog) {
         DownloadController.getInstance(currentAccount).checkAutodownloadSettings();
@@ -865,6 +974,14 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 }
             }
         } else if (id == NotificationCenter.proxyCheckDone) {
+            if (cleanupAfterChecks) {
+                cleanupPending.remove(args[0]);
+                if (cleanupPending.isEmpty()) {
+                    cleanupAfterChecks = false;
+                    finishTestAndClean();
+                    return;
+                }
+            }
             if (listView != null) {
                 SharedConfig.ProxyInfo proxyInfo = (SharedConfig.ProxyInfo) args[0];
                 int idx = proxyList.indexOf(proxyInfo);

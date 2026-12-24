@@ -1,0 +1,60 @@
+# 代理订阅、剪贴板正则导入、批量测速与消息/频道代理导入
+
+开发说明：本轮为 roseGram 代理页与聊天页增加的批量代理管理能力，复用现有管线（`SharedConfig.addProxy`、`ConnectionsManager.checkProxy`、`ProxySettings.fromUri`），核心逻辑集中在 `tw.nekomimi.nekogram.utils.ProxyUtil` 与新增的 `ProxyBatchTester`。
+
+## 新增功能
+
+### 1. 代理订阅（URL 纯文本，一行一个链接）
+
+- 入口：代理列表页右上「⋮」→ 「添加代理订阅 / 更新代理订阅 / 管理订阅」。
+- 存储：订阅 URL 逐行保存在 `mainconfig` 全局设置的 `proxy_sub_urls` 键（`\n` 分隔），与代理列表本体分离。
+- 抓取：`ProxyUtil.fetchText()` 在后台线程用 `HttpURLConnection` GET（连接 15s / 读取 20s 超时，3 MB 上限），完成后交回 UI 线程解析。
+- 导入：响应正文经功能 2 的正则提取 + `ProxyInfo.fromUrl` 解析，去重后 `SharedConfig.addProxy` 入库，并广播 `proxySettingsChanged` 刷新代理页。
+- 「更新代理订阅」顺序抓取全部已存 URL，进度对话框显示当前 URL，可取消。
+- 「管理订阅」：列表点击单项 = 只更新该订阅；Neutral「删除」= 多选后批量移除 URL。
+
+### 2. 剪贴板正则导入
+
+- 入口沿用：代理页「从剪贴板导入」（`ProxyUtil.importFromClipboard`）。
+- 新增 `ProxyUtil.extractProxyLinks(text)`：正则扫描任意文本，匹配 `tg://(proxy|socks|webproxy)?…`、`tg:proxy…` 及 `https?://(t.me|telegram.me|telegram.dog)/(proxy|socks|webproxy)?…`，终止于空白、`)`、`]`、引号、`<`、`>`，因此 markdown `[Proxy1](tg://proxy?...)`、行内混排、逐行列表都能命中；结果去重。
+- 命中链接时走新批量管线（`importProxiesFromText`）；未命中则回退旧的「按空格/换行切分 + Base64」逻辑，保持对旧粘贴格式的兼容。
+
+### 3. 测试、排序并移除不可用
+
+- 入口：代理页「⋮」→ 「测试、排序并清除失效」（`na_menu_test_and_clean`），确认弹层后执行。
+- 机制：强制 `checkProxy` 每个代理，`cleanupPending` 记录未完成项；全部完成（`proxyCheckDone`）后删除 `!available` 项，列表按 ping 重排（`updateRows(true)` 原有排序逻辑），toast 报告移除数量。
+- 与原有「重新测试所有服务器」「删除不可用服务器」并存：本项是二者组合 + 排序确认。
+
+### 4. 测试并导入消息中的全部代理
+
+- 入口：消息长按/上下文菜单「测试消息中的代理」（`nkbtn_test_msg_proxies = 2038`），仅当 `extractProxyLinks` 在消息正文或 caption（`MessageObject.caption`）中发现代理链接时出现。
+- 机制：见「批量测试器」。链接取自 `selectedObject`（或相册组全部消息）。
+
+### 5. 导入整个频道/群组的代理
+
+- 入口：聊天右上「⋮」→ 「导入聊天中的代理」（`nkheaderbtn_test_chat_proxies = 2039`，与导出记录同级，仅普通群组/频道显示）。
+- 机制：`nkSearchChatProxies()` 用 `messages.search`（`q = "proxy"` → `"socks"` 两轮，每页 100，offset_id 向旧翻页，最多 10 页/查询），收集 `m.message` 与 `m.media.captionLegacy`，拼接后统一正则提取。搜索期间复用进度对话框，完成后无缝进入批量测试。
+
+### 批量测试器（`ProxyBatchTester.testAndAdd`）
+
+- 并发上限 4，逐个 `ConnectionsManager.checkProxy`，进度对话框显示「已测试 x / 总数，可用 y」，可取消（取消则不写入）。
+- 达到「可用数量」上限即提前停止调度；结果按 ping 升序 `SharedConfig.addProxy`（内部按 settings 去重），广播 `proxySettingsChanged`。
+- 支持传入外部对话框（功能 5 复用搜索对话框）。
+- 上限设置：`NaConfig.proxyImportLimit`（键 `ProxyImportLimit`，int，默认 10），UI 在 设置 ▸ Neko 实验页（`ConfigCellTextInput` 数字输入，`ProxyImportLimitTitle/About`）。
+
+## 涉及文件
+
+- `TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/ProxyUtil.kt` — 正则提取、文本导入、订阅存取与抓取。
+- `TMessagesProj/src/main/java/tw/nekomimi/nekogram/utils/ProxyBatchTester.kt` — 新增，批量测试与导入。
+- `TMessagesProj/src/main/java/org/telegram/ui/ProxyListActivity.java` — 订阅三项菜单、测试清理流程与对话框。
+- `TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java` — 消息菜单项、聊天菜单项、聊天搜索、`nkbtn_onclick` / `nkbtn_onclick_actionbar` 分支。
+- `TMessagesProj/src/main/kotlin/xyz/nextalone/nagram/NaConfig.kt` — `proxyImportLimit`。
+- `TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoExperimentalSettingsActivity.java` — 上限设置行。
+- `TMessagesProj/src/main/res/values/strings_neko.xml` 与 `values-zh-rCN/strings_neko.xml` — 新字符串。
+
+## 注意 / 未验证项
+
+- 订阅抓取是裸 HTTP（不经当前代理），若订阅源本身被墙需先有可用代理——属鸡生蛋问题，用户可先手动导入一个。
+- `messages.search` 只覆盖服务端可搜的文本消息；极老消息（未同步索引）可能搜不到。10 页 × 100 条上限是有意为之，防止大频道超时。
+- `checkProxy` 对不可达代理的超时由 native 层决定（通常 ~8s/个）；50 条代理一轮在并发 4 下约需 1-2 分钟。
+- 达到上限后停止测试，剩余候选不再验证。

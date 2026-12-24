@@ -153,6 +153,12 @@ object NaConfig {
             ConfigItem.configTypeBool,
             false
         )
+    val proxyImportLimit =
+        addConfig(
+            "ProxyImportLimit",
+            ConfigItem.configTypeInt,
+            10
+        )
     val voiceQuality =
         addConfig(
             "VoiceQuality",

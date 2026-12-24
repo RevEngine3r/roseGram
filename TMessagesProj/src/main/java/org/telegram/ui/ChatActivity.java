@@ -412,6 +412,7 @@ import tw.nekomimi.nekogram.ui.MessageDetailsActivity;
 import tw.nekomimi.nekogram.utils.AlertUtil;
 import tw.nekomimi.nekogram.utils.EnvUtil;
 import tw.nekomimi.nekogram.utils.PGPUtil;
+import tw.nekomimi.nekogram.utils.ProxyBatchTester;
 import tw.nekomimi.nekogram.utils.ProxyUtil;
 import tw.nekomimi.nekogram.utils.TelegramUtil;
 import xyz.nextalone.nagram.ChannelBottomButton;
@@ -493,6 +494,8 @@ public class ChatActivity extends BaseFragment implements
     public final static int nkbtn_sticker_copy_png = 2032;
     public final static int nkbtn_save_noquote = 2036;
     public final static int nkbtn_export_history = 2037;
+    public final static int nkbtn_test_msg_proxies = 2038;
+    private final static int nkheaderbtn_test_chat_proxies = 2039;
 
 
     public int shareAlertDebugMode = DEBUG_SHARE_ALERT_MODE_NORMAL;
@@ -4875,6 +4878,7 @@ public class ChatActivity extends BaseFragment implements
             }
             if (!isTopic && chatMode == 0 && currentChat != null) {
                 headerItem.lazilyAddSubItem(nkbtn_export_history, R.drawable.msg_download, LocaleController.getString(R.string.ExportChatHistory));
+                headerItem.lazilyAddSubItem(nkheaderbtn_test_chat_proxies, R.drawable.msg_link, LocaleController.getString(R.string.ImportProxiesFromChat));
             }
             boolean addedSettings = false;
             if (!isTopic) {
@@ -46887,11 +46891,83 @@ public class ChatActivity extends BaseFragment implements
         int lastBottom;
     }
 
+    private final static String[] nkProxySearchQueries = {"proxy", "socks"};
+
+    private void nkSearchChatProxies(String query, int offsetId, int page, ArrayList<String> texts) {
+        TLRPC.InputPeer inputPeer = getMessagesController().getInputPeer(dialog_id);
+        if (inputPeer == null || page >= 10) {
+            nkNextProxySearchQuery(query, texts);
+            return;
+        }
+        TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
+        req.peer = inputPeer;
+        req.q = query;
+        req.filter = new TLRPC.TL_inputMessagesFilterEmpty();
+        req.limit = 100;
+        req.offset_id = offsetId;
+        getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            if (error != null || !(response instanceof TLRPC.messages_Messages)) {
+                nkNextProxySearchQuery(query, texts);
+                return;
+            }
+            TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+            int lowest = 0;
+            for (int a = 0; a < res.messages.size(); a++) {
+                TLRPC.Message m = res.messages.get(a);
+                if (m == null) {
+                    continue;
+                }
+                if (m.id > 0 && (lowest == 0 || m.id < lowest)) {
+                    lowest = m.id;
+                }
+                if (!TextUtils.isEmpty(m.message)) {
+                    texts.add(m.message);
+                }
+                if (m.media != null && !TextUtils.isEmpty(m.media.captionLegacy)) {
+                    texts.add(m.media.captionLegacy);
+                }
+            }
+            if (res.messages.size() >= req.limit && lowest > 0) {
+                nkSearchChatProxies(query, lowest, page + 1, texts);
+            } else {
+                nkNextProxySearchQuery(query, texts);
+            }
+        }));
+    }
+
+    private void nkNextProxySearchQuery(String query, ArrayList<String> texts) {
+        int next = -1;
+        for (int a = 0; a < nkProxySearchQueries.length; a++) {
+            if (nkProxySearchQueries[a].equals(query)) {
+                next = a + 1;
+                break;
+            }
+        }
+        if (next >= 0 && next < nkProxySearchQueries.length) {
+            nkSearchChatProxies(nkProxySearchQueries[next], 0, 0, texts);
+            return;
+        }
+        StringBuilder joined = new StringBuilder();
+        for (String t : texts) {
+            joined.append(t).append('\n');
+        }
+        List<String> links = new ArrayList<>(ProxyUtil.extractProxyLinks(joined.toString()));
+        List<SharedConfig.ProxyInfo> candidates = ProxyUtil.parseProxyLinks(links);
+        android.app.AlertDialog progressDialog = new android.app.AlertDialog.Builder(getParentActivity())
+                .setTitle(LocaleController.getString(R.string.ImportProxiesFromChat))
+                .setMessage(LocaleController.getString(R.string.Loading))
+                .create();
+        progressDialog.show();
+        ProxyBatchTester.testAndAdd(getParentActivity(), currentAccount, candidates, NaConfig.INSTANCE.getProxyImportLimit().Int(), progressDialog);
+    }
+
     private void nkbtn_onclick_actionbar(int id) {
         createUndoView();
         // from ActionBar & Header ( without text_* )
         // should hide shit action bar after done
-        if (id == nkbtn_forward_noquote) {
+        if (id == nkheaderbtn_test_chat_proxies) {
+            nkSearchChatProxies(nkProxySearchQueries[0], 0, 0, new ArrayList<>());
+        } else if (id == nkbtn_forward_noquote) {
             noForwardQuote = id == nkbtn_forward_noquote;
             if (messagePreviewParams != null) {
                 messagePreviewParams.setHideForwardSendersName(noForwardQuote);
@@ -47405,6 +47481,27 @@ public class ChatActivity extends BaseFragment implements
                     forwardMessages(messages, false, notify, scheduleDate, getUserConfig().getClientUserId(), 0, 0, null);
                     undoView.showWithAction(getUserConfig().getClientUserId(), UndoView.ACTION_FWD_MESSAGES, messages.size());
                 }, themeDelegate);
+                break;
+            }
+            case nkbtn_test_msg_proxies: {
+                ArrayList<String> proxyLinks = new ArrayList<>();
+                ArrayList<MessageObject> proxyMessages = new ArrayList<>();
+                if (selectedObjectGroup != null) {
+                    proxyMessages.addAll(selectedObjectGroup.messages);
+                } else if (selectedObject != null) {
+                    proxyMessages.add(selectedObject);
+                }
+                for (MessageObject mo : proxyMessages) {
+                    if (mo == null || mo.messageOwner == null) {
+                        continue;
+                    }
+                    proxyLinks.addAll(ProxyUtil.extractProxyLinks(mo.messageOwner.message));
+                    if (mo.caption != null && mo.caption.length() > 0) {
+                        proxyLinks.addAll(ProxyUtil.extractProxyLinks(mo.caption.toString()));
+                    }
+                }
+                List<SharedConfig.ProxyInfo> candidates = ProxyUtil.parseProxyLinks(proxyLinks);
+                ProxyBatchTester.testAndAdd(getParentActivity(), currentAccount, candidates, NaConfig.INSTANCE.getProxyImportLimit().Int(), null);
                 break;
             }
         }
@@ -49744,6 +49841,17 @@ public class ChatActivity extends BaseFragment implements
                         items.add(LocaleController.getString(R.string.SaveNQ));
                         options.add(nkbtn_save_noquote);
                         icons.add(R.drawable.msg_forward_noquote);
+                    }
+                    if (selectedObject.messageOwner != null) {
+                        String proxyScanText = selectedObject.messageOwner.message;
+                        if (selectedObject.caption != null && selectedObject.caption.length() > 0) {
+                            proxyScanText = (proxyScanText == null ? "" : proxyScanText + "\n") + selectedObject.caption;
+                        }
+                        if (!ProxyUtil.extractProxyLinks(proxyScanText).isEmpty()) {
+                            items.add(LocaleController.getString(R.string.TestProxiesInMessage));
+                            options.add(nkbtn_test_msg_proxies);
+                            icons.add(R.drawable.msg_link);
+                        }
                     }
                     boolean allowRepeat = currentUser != null
                             || (currentChat != null && ChatObject.canSendMessages(currentChat));

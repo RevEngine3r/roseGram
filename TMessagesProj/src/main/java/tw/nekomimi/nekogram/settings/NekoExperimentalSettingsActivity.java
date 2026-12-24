@@ -101,6 +101,26 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
     private final AbstractConfigCell saveNoQuoteToSavedRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getSaveNoQuoteToSaved()));
     private final AbstractConfigCell ignoreContentRestrictionsRow = cellGroup.appendCell(new ConfigCellTextCheck(NekoConfig.ignoreContentRestrictions));
     private final AbstractConfigCell hideSearchAdsRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getHideSearchAds()));
+    private final AbstractConfigCell proxyImportLimitRow = cellGroup.appendCell(new ConfigCellTextInput(LocaleController.getString(R.string.ProxyImportLimitTitle), NaConfig.INSTANCE.getProxyImportLimit(), null, () -> {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setTitle(LocaleController.getString(R.string.ProxyImportLimitTitle));
+        builder.setMessage(LocaleController.getString(R.string.ProxyImportLimitAbout));
+        org.telegram.ui.Components.EditTextBoldCursor input = new org.telegram.ui.Components.EditTextBoldCursor(getParentActivity());
+        input.setText(String.valueOf(NaConfig.INSTANCE.getProxyImportLimit().Int()));
+        input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        builder.setView(input);
+        builder.setPositiveButton(LocaleController.getString(R.string.OK), (d, w) -> {
+            try {
+                int v = Integer.parseInt(input.getText().toString().trim());
+                if (v > 0) {
+                    NaConfig.INSTANCE.getProxyImportLimit().setConfigInt(v);
+                }
+            } catch (NumberFormatException ignored) {}
+            listAdapter.notifyDataSetChanged();
+        });
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        showDialog(builder.create());
+    }));
     private final AbstractConfigCell disableFlagSecureRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableFlagSecure()));
     private final AbstractConfigCell audioEnhanceRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance()));
     private final AbstractConfigCell voiceQualityRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NaConfig.INSTANCE.getVoiceQuality(), new String[]{
