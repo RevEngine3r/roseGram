@@ -260,6 +260,7 @@ object ExternalStickerCacheHelper {
     )
 
     @JvmStatic
+    @Suppress("DEPRECATION")
     fun addNotificationObservers(currentAccount: Int) {
         NotificationCenter.getInstance(currentAccount).apply {
             notificationIdList.forEach { addObserver(observer, it) }

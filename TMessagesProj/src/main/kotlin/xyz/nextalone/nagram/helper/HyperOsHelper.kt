@@ -26,7 +26,13 @@ object HyperOsHelper {
         try {
             // Retrieve package information for HyperOS Notes
             val packageInfo = packageManager.getPackageInfo(HYPEROS_NOTES_PKG, 0)
-            if (packageInfo.versionCode < 1100) {
+            val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                packageInfo.longVersionCode.toInt()
+            } else {
+                @Suppress("DEPRECATION")
+                packageInfo.versionCode
+            }
+            if (versionCode < 1100) {
                 return false
             }
         } catch (e: PackageManager.NameNotFoundException) {

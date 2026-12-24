@@ -57,7 +57,7 @@ fun ItemOptions.addRadioItem(
 ): RadioButtonCell {
     val ctx = this.context
     val checkBoxCell = RadioButtonCell(ctx, true)
-    checkBoxCell.setBackgroundDrawable(Theme.getSelectorDrawable(false))
+    checkBoxCell.background = Theme.getSelectorDrawable(false)
     checkBoxCell.minimumHeight = AndroidUtilities.dp(50f)
     this.addView(checkBoxCell, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     if (valueText == null) {

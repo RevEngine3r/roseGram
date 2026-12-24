@@ -12,3 +12,6 @@ dependencyResolutionManagement {
 
 gradle.ext.androidxMediaModulePrefix = 'TMessagesProj_Modules:media3:media-'
 apply from: file("TMessagesProj_Modules/media/core_settings.gradle")
+// Give the synthetic media3 parent project a real directory (Gradle 9 will
+// reject parents without one; the submodule root is the natural home).
+project(':TMessagesProj_Modules:media3').projectDir = file('TMessagesProj_Modules/media')

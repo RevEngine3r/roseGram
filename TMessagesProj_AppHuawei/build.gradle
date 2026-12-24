@@ -5,7 +5,7 @@ apply plugin: 'org.telegram.build-app-plugin'
 repositories {
     mavenCentral()
     google()
-    maven { url 'https://developer.huawei.com/repo/' }
+    maven { url = 'https://developer.huawei.com/repo/' }
 }
 
 configurations {

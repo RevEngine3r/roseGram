@@ -10,11 +10,11 @@ android {
     }
 
     lint {
-        abortOnError false
+        abortOnError = false
     }
-    namespace 'org.openintents.openpgp'
+    namespace = 'org.openintents.openpgp'
     buildFeatures {
-        aidl true
-        buildConfig true
+        aidl = true
+        buildConfig = true
     }
 }

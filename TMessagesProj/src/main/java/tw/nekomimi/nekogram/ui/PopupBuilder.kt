@@ -174,7 +174,7 @@ class PopupBuilder {
             linearLayout.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT))
         }
 
-        builder.setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null)
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null)
 
         val dialog = builder.create()
         dialogRef = dialog

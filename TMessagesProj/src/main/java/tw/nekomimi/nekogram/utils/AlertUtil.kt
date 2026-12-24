@@ -216,7 +216,6 @@ object AlertUtil {
     })
 
     @JvmStatic
-    @JvmOverloads
     fun showTransFailedDialog(ctx: Context, noRetry: Boolean, message: String, retryRunnable: Runnable) = UIUtil.runOnUIThread(Runnable {
 
         ctx.setTheme(R.style.Theme_TMessages)

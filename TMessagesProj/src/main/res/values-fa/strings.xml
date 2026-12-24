@@ -363,7 +363,6 @@
     <string name="AddMutual">افرادی را به کانال خود اضافه کنید</string>
     <string name="ChannelUsernameHelp">در صورتی که یک لینک دائمی تنظیم کنید، سایر افراد می‌توانند کانال شما را پیدا کرده و به آن بپیوندند.\n\nشما می‌توانید از کاراکترهای 9-0، a-z و _ استفاده کنید.\nحداقل طول مجاز 5 کاراکتر است.</string>
     <string name="MegaUsernameHelp">در صورتی که یک لینک عمومی تنظیم کنید، سایر افراد می‌توانند گروه شما را پیدا کرده و به آن بپیوندند.\n\nشما می‌توانید از کاراکترهای 9-0، a-z و _ استفاده کنید.\nحداقل طول مجاز 5 کاراکتر است.</string>
-    <string name="ChannelVerifiedWarning">هشدار</string>
     <string name="ChannelUsernamePlaceholder">لینک</string>
     <string name="ChannelPrivateLinkHelp">افراد می‌توانند با استفاده از این لینک به کانال شما بپیوندند. شما می‌توانید لینک را در هر زمانی باطل کنید.</string>
     <string name="MegaPrivateLinkHelp">افراد می‌توانند با استفاده از این لینک به گروه شما بپیوندند. شما می‌توانید لینک را در هر زمانی باطل کنید.</string>

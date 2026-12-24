@@ -1495,7 +1495,10 @@ add_library(tgcalls STATIC
 #        voip/third_party/jni_zero/jni_zero.cc
 )
 target_compile_options(tgcalls PUBLIC
-        -Wall -finline-functions -ffast-math)
+        -Wall -finline-functions -ffast-math
+        # tgcalls is a submodule; silence diagnostics in its sources
+        -Wno-unused-private-field -Wno-reorder-ctor -Wno-unused-lambda-capture
+        -Wno-c++20-extensions -Wno-unknown-attributes -Wno-deprecated-declarations)
 set_target_properties(tgcalls PROPERTIES
         ANDROID_ARM_MODE arm)
 target_compile_definitions(tgcalls PUBLIC

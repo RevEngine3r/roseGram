@@ -3,7 +3,7 @@ buildscript {
     repositories {
         mavenCentral()
         google()
-        maven { url "https://plugins.gradle.org/m2/" }
+        maven { url = "https://plugins.gradle.org/m2/" }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.13.2'
@@ -33,13 +33,45 @@ subprojects {
     plugins.withId('com.android.application') {
         android {
             androidResources {
-                ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~:!optional:!licences:!*stmary*:!*eufb*'
+                ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~:!optional:!licences:!*stmary*:!*eufb*'
             }
+        }
+    }
+
+    plugins.withId('com.android.library') {
+        // Replaces the deprecated global android.defaults.buildfeatures.buildconfig
+        // flag; media3's VpxLibrary and friends still need their BuildConfig.
+        android {
+            buildFeatures {
+                buildConfig = true
+            }
+            lint {
+                // jlatexmath (submodule) ships @IntDef typedefs without @Retention(SOURCE)
+                disable += 'IncorrectRetentionPolicy'
+            }
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        // AGP rewrites compilerArgs during task setup, so append at execution
+        // time. -Xlint:-classfile silences unknown-enum-constant noise from
+        // annotation-only jars (jsr305, j2objc, kotlin-metadata) in vendored
+        // modules; -Xlint:-options silences source/target 8 obsolescence.
+        doFirst {
+            options.compilerArgs += ["-Xlint:-classfile", "-Xlint:-options"]
         }
     }
 
     if (project.projectDir.absolutePath.contains('/TMessagesProj_Modules/media/')) {
         project.plugins.withId('com.android.library') {
+            // javac reports "unknown enum constant" when annotation enums
+            // referenced by dependency class files are absent; javac ties that
+            // warning to no -Xlint group, so the fix is the compileOnly jars.
+            project.dependencies {
+                compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+                compileOnly 'com.google.j2objc:j2objc-annotations:2.8'
+                compileOnly 'org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.61'
+            }
             project.android {
                 if (namespace == null) {
                     def manifestFile = file("${project.projectDir}/src/main/AndroidManifest.xml")

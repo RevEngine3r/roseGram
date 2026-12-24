@@ -230,9 +230,6 @@ target_include_directories(breakpad PUBLIC
 #voip
 include(${CMAKE_HOME_DIRECTORY}/voip/CMakeLists.txt)
 
-# verify
-include(${CMAKE_HOME_DIRECTORY}/integrity/CMakeLists.txt)
-
 set(NATIVE_LIB "tmessages.49")
 
 #tmessages
@@ -265,6 +262,8 @@ twidget_target_sources(twidget)
 twidget_client_sources(${NATIVE_LIB})
 target_link_options(twidget PRIVATE "-Wl,-z,max-page-size=16384")
 target_link_options(twidget PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/twidget/exports.map")
+# twidget sources come from a submodule; silence diagnostics inside them
+target_compile_options(twidget PRIVATE -Wno-uninitialized)
 
 # [DICTATION] tinylid: spoken language identification (Rust, C API) — JNI bridge; the library is prebuilt (tinylid below)
 target_sources(${NATIVE_LIB} PRIVATE tinylid_jni.c)
@@ -364,7 +363,6 @@ target_link_libraries(${NATIVE_LIB}
         android
         OpenSLES
         cpufeatures
-        integrity
         breakpad)
 
 

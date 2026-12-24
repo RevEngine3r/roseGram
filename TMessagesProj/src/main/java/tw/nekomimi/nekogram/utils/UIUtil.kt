@@ -1,5 +1,6 @@
 package tw.nekomimi.nekogram.utils
 
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
@@ -15,6 +16,7 @@ object UIUtil {
 
     @JvmStatic
     @JvmOverloads
+    @OptIn(DelicateCoroutinesApi::class)
     fun runOnIoDispatcher(runnable: Runnable, delay: Long = 0) {
 
         GlobalScope.launch(Dispatchers.IO) {
@@ -27,6 +29,7 @@ object UIUtil {
 
     }
 
+    @OptIn(DelicateCoroutinesApi::class)
     fun runOnIoDispatcher(runnable: suspend () -> Unit) {
 
         GlobalScope.launch(Dispatchers.IO) {

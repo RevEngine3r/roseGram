@@ -70,6 +70,7 @@ configurations {
 def keystorePwd = null
 def alias = null
 def pwd = null
+def keystoreFile = "release.keystore"
 def sentry_token = System.getenv("SENTRY_AUTH_TOKEN")
 def nagram_build_args = System.getenv("NAGRAM_BUILD_ARGS")
 
@@ -84,6 +85,7 @@ if (base64 != null && !base64.isBlank()) {
 }
 
 if (properties != null) {
+    keystoreFile = properties.getProperty("KEYSTORE_FILE") ?: keystoreFile
     keystorePwd = properties.getProperty("KEYSTORE_PASS")
     alias = properties.getProperty("ALIAS_NAME")
     pwd = properties.getProperty("ALIAS_PASS")
@@ -91,6 +93,7 @@ if (properties != null) {
     nagram_build_args = properties.getProperty("NAGRAM_BUILD_ARGS", nagram_build_args)
 }
 
+keystoreFile = System.getenv("KEYSTORE_FILE") ?: keystoreFile
 keystorePwd = keystorePwd ?: System.getenv("KEYSTORE_PASS")
 alias = alias ?: System.getenv("ALIAS_NAME")
 pwd = pwd ?: System.getenv("ALIAS_PASS")
@@ -112,7 +115,7 @@ def isWindows = System.getProperties().getProperty("os.name").toUpperCase().inde
 android {
     compileSdkVersion 36
     buildToolsVersion '36.0.0'
-    ndkVersion rootProject.ext.ndkVersion // 27.2.12479018
+    ndkVersion = rootProject.ext.ndkVersion // 27.2.12479018
 
     defaultConfig.applicationId = "xyz.nextalone.nagram"
 
@@ -151,19 +154,19 @@ android {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
 
-        coreLibraryDesugaringEnabled true
+        coreLibraryDesugaringEnabled = true
     }
 
     splits {
 
         abi {
             if (targetTask.contains("fdroid")) {
-                enable false
-                universalApk true
+                enable = false
+                universalApk = true
             } else {
-                enable true
+                enable = true
                 reset()
-                universalApk false
+                universalApk = false
                 if (!nativeTarget.isBlank()) {
                     include nativeTarget
                 } else {
@@ -201,7 +204,7 @@ android {
 
         externalNativeBuild {
             cmake {
-                version '3.22.1'
+                version = '3.22.1'
                 arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23' //, '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
                 System.getenv('PATH').split(File.pathSeparator).any { path ->
                     var file = Paths.get("${path}${File.separator}ccache${if (isWindows) ".exe" else ""}").toFile()
@@ -239,34 +242,34 @@ android {
 
     signingConfigs {
         release {
-            storeFile project.file("release.keystore")
+            storeFile project.file(keystoreFile)
             storePassword keystorePwd
             keyAlias alias
             keyPassword pwd
-            enableV1Signing true
-            enableV2Signing true
-            enableV3Signing true
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
         }
     }
 
     buildTypes {
         debug {
-            isDefault true
+            isDefault = true
             debuggable true
             jniDebuggable true
-            multiDexEnabled true
-            signingConfig signingConfigs.release
+            multiDexEnabled = true
+            signingConfig = signingConfigs.release
         }
 
         release {
             debuggable false
             jniDebuggable false
             minifyEnabled true
-            shrinkResources true
-            multiDexEnabled true
+            shrinkResources = true
+            multiDexEnabled = true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             matchingFallbacks = ["release", "debug"]
-            signingConfig signingConfigs.release
+            signingConfig = signingConfigs.release
         }
     }
 
@@ -275,7 +278,7 @@ android {
     packagingOptions {
         jniLibs {
             excludes += ['/fabric/**', '/META-INF/native-image/**']
-            useLegacyPackaging true
+            useLegacyPackaging = true
         }
         resources {
             excludes += ['/fabric/**', '/META-INF/*.version', '/META-INF/*.kotlin_module', '/META-INF/native-image/**', '/builddef.lst', '/*.txt', '/DebugProbesKt.bin', '/okhttp3/internal/publicsuffix/NOTICE']
@@ -284,8 +287,8 @@ android {
     }
 
     buildFeatures {
-        aidl true
-        buildConfig true
+        aidl = true
+        buildConfig = true
     }
 
     tasks.configureEach { task ->
@@ -297,6 +300,13 @@ android {
             task.enabled = false
         } else if (task.name.contains("buildCMakeDebug") && nagram_build_args != null && nagram_build_args.contains("skip_buildCMakeDebug")) {
             task.enabled = false
+        } else if (task.name.startsWith("kaptGenerateStubs")) {
+            // Kapt stubs at language 2.0+ make the K1 kapt path print an alpha
+            // warning on every build; pinning the stub task to 1.9 silences it
+            // without affecting the real Kotlin compilation of this module.
+            task.kotlinOptions {
+                languageVersion = "1.9"
+            }
         }
     }
 
@@ -310,7 +320,7 @@ android {
         }
     }
 
-    namespace "org.telegram.messenger"
+    namespace = "org.telegram.messenger"
 }
 
 dependencies {

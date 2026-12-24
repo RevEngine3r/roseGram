@@ -236,17 +236,21 @@ object FileUtil {
 
         } else {
 
+            val abi = Build.SUPPORTED_ABIS.firstOrNull() ?: "armeabi-v7a"
+
+            val abi2 = Build.SUPPORTED_ABIS.getOrNull(1)
+
             runCatching {
 
-                saveNonAsset("lib/${Build.CPU_ABI}/${execFile.name}", execFile)
+                saveNonAsset("lib/$abi/${execFile.name}", execFile)
 
-                FileLog.d("lib extracted with default abi (${Build.CPU_ABI}): $execFile")
+                FileLog.d("lib extracted with default abi ($abi): $execFile")
 
             }.recover {
 
-                saveNonAsset("lib/${Build.CPU_ABI2}/${execFile.name}", execFile)
+                saveNonAsset("lib/$abi2/${execFile.name}", execFile)
 
-                FileLog.d("lib extracted with abi2 (${Build.CPU_ABI2}): $execFile")
+                FileLog.d("lib extracted with abi2 ($abi2): $execFile")
 
             }
 

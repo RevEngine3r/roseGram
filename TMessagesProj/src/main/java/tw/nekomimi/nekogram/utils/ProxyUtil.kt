@@ -448,7 +448,7 @@ object ProxyUtil {
         for (link in links) {
             runCatching {
                 val info = SharedConfig.ProxyInfo.fromUrl(link)
-                if (info.settings != null && info.settings.isValid) {
+                if (info.settings.isValid) {
                     result.add(info)
                 }
             }

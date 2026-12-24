@@ -44,11 +44,12 @@ object VibrateUtil {
                     vibe = VibrationEffect.createOneShot(time, VibrationEffect.DEFAULT_AMPLITUDE)
                 }
                 vibrator.cancel()
-                vibrator.vibrate(vibe, null)
+                vibrator.vibrate(vibe)
             }
         } else {
             runCatching {
                 vibrator.cancel()
+                @Suppress("DEPRECATION")
                 vibrator.vibrate(time)
             }
         }
@@ -72,11 +73,12 @@ object VibrateUtil {
             runCatching {
                 val vibe = VibrationEffect.createWaveform(longs, repeat)
                 vibrator.cancel()
-                vibrator.vibrate(vibe, null)
+                vibrator.vibrate(vibe)
             }
         } else {
             runCatching {
                 vibrator.cancel()
+                @Suppress("DEPRECATION")
                 vibrator.vibrate(longs, repeat)
             }
         }
