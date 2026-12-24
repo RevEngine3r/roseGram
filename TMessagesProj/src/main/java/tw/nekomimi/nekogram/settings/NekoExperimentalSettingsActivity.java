@@ -97,8 +97,16 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
     private final AbstractConfigCell header2 = cellGroup.appendCell(new ConfigCellHeader(LocaleController.getString("N_Config")));
     private final AbstractConfigCell disableSecondAddressRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableSecondAddress()));
     private final AbstractConfigCell forceCopyRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getForceCopy()));
+    private final AbstractConfigCell saveFromRestrictedRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getSaveFromRestricted(), LocaleController.getString("SaveFromRestrictedAbout")));
+    private final AbstractConfigCell saveNoQuoteToSavedRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getSaveNoQuoteToSaved()));
+    private final AbstractConfigCell ignoreContentRestrictionsRow = cellGroup.appendCell(new ConfigCellTextCheck(NekoConfig.ignoreContentRestrictions));
+    private final AbstractConfigCell hideSearchAdsRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getHideSearchAds()));
     private final AbstractConfigCell disableFlagSecureRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getDisableFlagSecure()));
     private final AbstractConfigCell audioEnhanceRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance()));
+    private final AbstractConfigCell voiceQualityRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NaConfig.INSTANCE.getVoiceQuality(), new String[]{
+            LocaleController.getString("VoiceQualityDefault", R.string.VoiceQualityDefault),
+            "16 kbps", "24 kbps", "48 kbps", "64 kbps", "96 kbps", "128 kbps"
+    }, null));
     private final AbstractConfigCell showRPCErrorRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getShowRPCError()));
     private final AbstractConfigCell customArtworkApiRow = cellGroup.appendCell(new ConfigCellTextInput(null, NaConfig.INSTANCE.getCustomArtworkApi(), "", null));
     private final AbstractConfigCell fakeHighPerformanceDeviceRow = cellGroup.appendCell(new ConfigCellTextCheck(NaConfig.INSTANCE.getFakeHighPerformanceDevice()));

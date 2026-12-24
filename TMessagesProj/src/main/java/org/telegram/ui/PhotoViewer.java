@@ -934,6 +934,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     private ActionBarMenu menu;
     private ActionBarMenuItem sendItem;
     private ActionBarMenuSubItem sendNoQuoteItem;
+    private ActionBarMenuSubItem saveSavedItem;
     private ActionBarMenuItem editItem;
     private ActionBarMenuItem masksItem;
     private ActionBarMenuItem deleteItem;
@@ -2232,6 +2233,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     private final static int gallery_menu_send_noquote = 201;
     private final static int gallery_menu_copy = 202;
     private final static int gallery_menu_set_photo = 203;
+    private final static int gallery_menu_save_saved = 205;
 
     private static DecelerateInterpolator decelerateInterpolator;
     private static Paint progressPaint;
@@ -5315,6 +5317,29 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     enableStickerMode(null, null, false, null);
                     prepareSegmentImage();
                     ContentPreviewViewer.getInstance().setStickerSetForCustomSticker(null);
+                } else if (id == gallery_menu_save_saved) {
+                    if (currentMessageObject == null) {
+                        return;
+                    }
+                    ArrayList<MessageObject> msgsSaved = new ArrayList<>(1);
+                    MessageObject.GroupedMessages groupSaved = parentChatActivity != null ? parentChatActivity.getGroup(currentMessageObject.getGroupId()) : null;
+                    if (groupSaved != null) {
+                        msgsSaved.addAll(groupSaved.messages);
+                    } else {
+                        msgsSaved.add(currentMessageObject);
+                    }
+                    long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
+                    boolean restricted = MessagesController.getInstance(currentAccount).isPeerNoForwards(currentMessageObject.getDialogId()) || currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.noforwards;
+                    if (restricted && xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveFromRestricted().Bool()) {
+                        SendMessagesHelper helperSaved = SendMessagesHelper.getInstance(currentAccount);
+                        for (int i = 0; i < msgsSaved.size(); i++) {
+                            helperSaved.processForwardFromMyName(msgsSaved.get(i), selfId, 0, 0, null);
+                        }
+                    } else if (restricted) {
+                        AlertUtil.showToast(LocaleController.getString(R.string.SaveFromRestrictedAbout));
+                    } else {
+                        SendMessagesHelper.getInstance(currentAccount).sendMessage(msgsSaved, selfId, true, false, true, 0, 0);
+                    }
                 } else if (id == gallery_menu_send || id == gallery_menu_send_noquote) {
                     if (currentMessageObject == null || !(parentActivity instanceof LaunchActivity)) {
                         return;
@@ -6104,6 +6129,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         menuItem.addSubItem(gallery_menu_reply, R.drawable.menu_reply, getString(R.string.Reply)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_report, R.drawable.msg_report, getString(R.string.ReportProfilePhoto)).setColors(0xfffafafa, 0xfffafafa);
         sendNoQuoteItem = menuItem.addSubItem(gallery_menu_send_noquote, R.drawable.msg_forward_noquote, getString(R.string.NoQuoteForward)).setColors(0xfffafafa, 0xfffafafa);
+        saveSavedItem = menuItem.addSubItem(gallery_menu_save_saved, R.drawable.menu_saved, getString(R.string.SaveNQ)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_share, R.drawable.msg_shareout, getString(R.string.ShareFile)).setColors(0xfffafafa, 0xfffafafa);
         menuItem.addSubItem(gallery_menu_masks2, R.drawable.msg_sticker, getString(R.string.ShowStickers)).setColors(0xfffafafa, 0xfffafafa);
         //menuItem.addSubItem(gallery_menu_edit_avatar, R.drawable.photo_paint, LocaleController.getString(R.string.EditPhoto)).setColors(0xfffafafa, 0xfffafafa);
@@ -14293,6 +14319,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         allMediaItem.setText(getString("ShowAllMedia", R.string.ShowAllMedia));
         menuItem.setVisibility(View.VISIBLE);
         setItemVisible(sendNoQuoteItem, false, false);
+        setItemVisible(saveSavedItem, false, false);
         setItemVisible(sendItem, false, false);
         setItemVisible(pipItem, false, true);
         if (photoCropView != null) {
@@ -14433,7 +14460,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
         animatorPollAttachButtonsVisibility.setValue(sendPhotoTypeIsPollMediaEdit, false);
 
-        final boolean noforwards = messageObject != null && (MessagesController.getInstance(currentAccount).isPeerNoForwards(messageObject.getDialogId()) || (messageObject.messageOwner != null && messageObject.messageOwner.noforwards) || messageObject.hasRevealedExtendedMedia());
+        final boolean noforwards = messageObject != null && (MessagesController.getInstance(currentAccount).isPeerNoForwardsWithOverride(messageObject.getDialogId()) || (messageObject.messageOwner != null && messageObject.messageOwner.noforwards && !xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveFromRestricted().Bool() && !xyz.nextalone.nagram.NaConfig.INSTANCE.getForceCopy().Bool()) || messageObject.hasRevealedExtendedMedia());
         if (messageObject != null && messages == null) {
             if (messageObject.messageOwner != null && MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaWebPage && MessageObject.getMedia(messageObject.messageOwner).webpage != null) {
                 TLRPC.WebPage webPage = MessageObject.getMedia(messageObject.messageOwner).webpage;
@@ -14488,6 +14515,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     needSearchImageInArr = false;
                     if (messageObject.canForwardMessage() && !noforwards) {
                         setItemVisible(sendNoQuoteItem, true, false);
+                        setItemVisible(saveSavedItem, xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveNoQuoteToSaved().Bool(), false);
                         setItemVisible(sendItem, true, false);
                     }
                 } else if (!messageObject.scheduled && !messageObject.isQuickReply() && !messageObject.isSponsored() && !(MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaInvoice) && !(MessageObject.getMedia(messageObject.messageOwner) instanceof TLRPC.TL_messageMediaWebPage) && (messageObject.messageOwner.action == null || messageObject.messageOwner.action instanceof TLRPC.TL_messageActionEmpty)) {
@@ -14510,8 +14538,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     }
                     setItemVisible(sendItem, !noforwards, false);
                     setItemVisible(sendNoQuoteItem, true, false);
+                    setItemVisible(saveSavedItem, xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveNoQuoteToSaved().Bool(), false);
                 } else if (isEmbedVideo && messageObject.eventId == 0) {
                     setItemVisible(sendNoQuoteItem, true, false);
+                    setItemVisible(saveSavedItem, xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveNoQuoteToSaved().Bool(), false);
                     setItemVisible(sendItem, true, false);
                 }
                 setImageIndex(0);
@@ -14600,6 +14630,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 }
                 if (openingObject.canForwardMessage() && !noforwards) {
                     setItemVisible(sendNoQuoteItem, true, false);
+                    setItemVisible(saveSavedItem, xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveNoQuoteToSaved().Bool(), false);
                     setItemVisible(sendItem, true, false);
                 }
                 if (openingObject.canPreviewDocument()) {
@@ -14892,7 +14923,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             actionBarContainer.setSubtitle(subtitle, animated);
 
             boolean isInvoice = newMessageObject.isInvoice();
-            boolean noforwards = MessagesController.getInstance(currentAccount).isPeerNoForwards(newMessageObject.getDialogId()) || (newMessageObject.messageOwner != null && newMessageObject.messageOwner.noforwards) || newMessageObject.hasRevealedExtendedMedia();
+            boolean noforwards = MessagesController.getInstance(currentAccount).isPeerNoForwardsWithOverride(newMessageObject.getDialogId()) || (newMessageObject.messageOwner != null && newMessageObject.messageOwner.noforwards && !xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveFromRestricted().Bool() && !xyz.nextalone.nagram.NaConfig.INSTANCE.getForceCopy().Bool()) || newMessageObject.hasRevealedExtendedMedia();
             boolean noforwardsOverride = noforwards && !NekoXConfig.disableFlagSecure && !NaConfig.INSTANCE.getForceCopy().Bool();
             if ((isVideo || PhotoViewerHelper.gifAsVideo(newMessageObject)) && !isLivePhoto) {
                 bottomLayout.setVisibility(View.VISIBLE);
@@ -16056,7 +16087,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 return;
             }
             MessageObject newMessageObject = imagesArr.get(currentIndex);
-            final boolean noforwards = newMessageObject != null && (MessagesController.getInstance(currentAccount).isPeerNoForwards(newMessageObject.getDialogId()) || (newMessageObject.messageOwner != null && newMessageObject.messageOwner.noforwards) || newMessageObject.hasRevealedExtendedMedia());
+            final boolean noforwards = newMessageObject != null && (MessagesController.getInstance(currentAccount).isPeerNoForwardsWithOverride(newMessageObject.getDialogId()) || (newMessageObject.messageOwner != null && newMessageObject.messageOwner.noforwards && !xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveFromRestricted().Bool() && !xyz.nextalone.nagram.NaConfig.INSTANCE.getForceCopy().Bool()) || newMessageObject.hasRevealedExtendedMedia());
             sameImage = init && currentMessageObject != null && currentMessageObject.getId() == newMessageObject.getId();
             if (sameImage) {
                 newMessageObject.putInDownloadsStore = currentMessageObject.putInDownloadsStore;
@@ -19897,7 +19928,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         final Object parent = adapter.getParentObject();
         if (parent instanceof MessageObject && ((MessageObject) parent).messageOwner != null) {
             final MessageObject messageObject = (MessageObject) parent;
-            return MessagesController.getInstance(currentAccount).isPeerNoForwards(messageObject.getDialogId()) || messageObject.messageOwner.noforwards || messageObject.hasRevealedExtendedMedia();
+            return MessagesController.getInstance(currentAccount).isPeerNoForwardsWithOverride(messageObject.getDialogId()) || (messageObject.messageOwner.noforwards && !xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveFromRestricted().Bool() && !xyz.nextalone.nagram.NaConfig.INSTANCE.getForceCopy().Bool()) || messageObject.hasRevealedExtendedMedia();
         }
         return false;
     }

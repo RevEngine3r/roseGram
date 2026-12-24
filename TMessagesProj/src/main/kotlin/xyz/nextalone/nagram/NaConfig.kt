@@ -135,6 +135,30 @@ object NaConfig {
             ConfigItem.configTypeBool,
             true
         )
+    val saveNoQuoteToSaved =
+        addConfig(
+            "SaveNoQuoteToSaved",
+            ConfigItem.configTypeBool,
+            true
+        )
+    val saveFromRestricted =
+        addConfig(
+            "SaveFromRestricted",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val hideSearchAds =
+        addConfig(
+            "HideSearchAds",
+            ConfigItem.configTypeBool,
+            false
+        )
+    val voiceQuality =
+        addConfig(
+            "VoiceQuality",
+            ConfigItem.configTypeInt,
+            0
+        )
     val showRepeatAsCopy =
         addConfig(
             "RepeatAsCopy",

@@ -7028,11 +7028,11 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isChatNoForwardsWithOverride(long chatId) {
-        return isChatNoForwards(getChat(chatId)) && !NaConfig.INSTANCE.getForceCopy().Bool();
+        return isChatNoForwards(getChat(chatId)) && !NaConfig.INSTANCE.getForceCopy().Bool() && !NaConfig.INSTANCE.getSaveFromRestricted().Bool();
     }
 
     public boolean isChatNoForwardsWithOverride(TLRPC.Chat chat) {
-        return isChatNoForwards(chat) && !NaConfig.INSTANCE.getForceCopy().Bool();
+        return isChatNoForwards(chat) && !NaConfig.INSTANCE.getForceCopy().Bool() && !NaConfig.INSTANCE.getSaveFromRestricted().Bool();
     }
 
     public boolean isPeerNoForwards(long dialogId) {
@@ -7056,11 +7056,11 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isUserNoForwardsWithOverride(long userId) {
-        return isUserNoForwards(userId) && !NaConfig.INSTANCE.getForceCopy().Bool();
+        return isUserNoForwards(userId) && !NaConfig.INSTANCE.getForceCopy().Bool() && !NaConfig.INSTANCE.getSaveFromRestricted().Bool();
     }
 
     public boolean isUserNoForwardsWithOverride(TLRPC.UserFull userFull) {
-        return isUserNoForwards(userFull) && !NaConfig.INSTANCE.getForceCopy().Bool();
+        return isUserNoForwards(userFull) && !NaConfig.INSTANCE.getForceCopy().Bool() && !NaConfig.INSTANCE.getSaveFromRestricted().Bool();
     }
 
     public TLRPC.User getUser(Long id) {

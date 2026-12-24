@@ -491,6 +491,8 @@ public class ChatActivity extends BaseFragment implements
     public final static int nkbtn_setReminder = 2029;
     public final static int nkbtn_sticker_copy = 2031;
     public final static int nkbtn_sticker_copy_png = 2032;
+    public final static int nkbtn_save_noquote = 2036;
+    public final static int nkbtn_export_history = 2037;
 
 
     public int shareAlertDebugMode = DEBUG_SHARE_ALERT_MODE_NORMAL;
@@ -4870,6 +4872,9 @@ public class ChatActivity extends BaseFragment implements
             if (!isTopic && !ChatObject.isMonoForum(currentChat)) {
                 clearHistoryItem = headerItem.lazilyAddSubItem(clear_history, R.drawable.msg_clear,
                     LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));
+            }
+            if (!isTopic && chatMode == 0 && currentChat != null) {
+                headerItem.lazilyAddSubItem(nkbtn_export_history, R.drawable.msg_download, LocaleController.getString(R.string.ExportChatHistory));
             }
             boolean addedSettings = false;
             if (!isTopic) {
@@ -11411,6 +11416,9 @@ public class ChatActivity extends BaseFragment implements
             if (NaConfig.INSTANCE.getShowNoQuoteForward().Bool()) {
                 actionModeOtherItem.addSubItem(nkbtn_forward_noquote, R.drawable.msg_forward_noquote, LocaleController.getString("NoQuoteForward", R.string.NoQuoteForward));
             }
+            if (NaConfig.INSTANCE.getSaveNoQuoteToSaved().Bool()) {
+                actionModeOtherItem.addSubItem(nkbtn_save_noquote, R.drawable.menu_saved, LocaleController.getString("SaveNQ", R.string.SaveNQ));
+            }
             if (isSavedMessages) {
                 actionModeViews.add(actionMode.addItemWithWidth(tag_message, R.drawable.menu_tag_edit, dp(48), LocaleController.getString(R.string.AccDescrTagMessage)));
             }
@@ -11422,8 +11430,8 @@ public class ChatActivity extends BaseFragment implements
         if (NekoConfig.showShareMessages.Bool())
             actionModeOtherItem.addSubItem(nkbtn_sharemessage, R.drawable.msg_shareout, LocaleController.getString("ShareMessages", R.string.ShareMessages));
         actionModeOtherItem.addSubItem(nkbtn_unpin, R.drawable.msg_unpin, LocaleController.getString("UnpinMessage", R.string.UnpinMessage));
-        if (!noforward)
-            actionModeOtherItem.addSubItem(nkbtn_savemessage, R.drawable.menu_saved, LocaleController.getString("AddToSavedMessages", R.string.AddToSavedMessages));
+        if (!noforward || NaConfig.INSTANCE.getSaveFromRestricted().Bool())
+            actionModeOtherItem.addSubItem(nkbtn_savemessage, R.drawable.menu_saved, LocaleController.getString("SaveToSavedShort", R.string.SaveToSavedShort));
         if (NekoConfig.showRepeat.Bool() && !noforward && !(NaConfig.INSTANCE.getDisableRepeatInChannel().Bool() && isChannel()))
             actionModeOtherItem.addSubItem(nkbtn_repeat, R.drawable.msg_repeat, LocaleController.getString("Repeat", R.string.Repeat));
         if ((NaConfig.INSTANCE.getShowRepeatAsCopy().Bool() || (NaConfig.INSTANCE.getAutoReplaceRepeat().Bool() && noforward)) && !(NaConfig.INSTANCE.getDisableRepeatInChannel().Bool() && isChannel())) {
@@ -15876,6 +15884,50 @@ public class ChatActivity extends BaseFragment implements
             waitingForSendingMessageLoad = true;
         }
         AlertsCreator.showSendMediaAlert(getSendMessagesHelper().sendMessage(arrayList, did == 0 ? dialog_id : did, fromMyName, false, notify, scheduleDate, 0, getThreadMessage(), -1, payStars, monoForumPeerId, suggestionParams), this);
+    }
+
+    // Saves messages to Saved Messages. Without a quote this is a server-side drop_author
+    // forward: no media is downloaded or re-uploaded. For noforwards chats the server rejects
+    // forwards, so messages are re-sent as new ones referencing their existing file ids.
+    private void nkSaveToSaved(ArrayList<MessageObject> messages, boolean noQuote) {
+        if (messages == null || messages.isEmpty()) {
+            return;
+        }
+        long selfId = getUserConfig().getClientUserId();
+        boolean restricted = isPeerNoForwards() || hasSelectedNoforwardsMessage();
+        if (restricted) {
+            if (!NaConfig.INSTANCE.getSaveFromRestricted().Bool()) {
+                return;
+            }
+            SendMessagesHelper helper = getSendMessagesHelper();
+            int count = 0;
+            for (int a = 0; a < messages.size(); a++) {
+                MessageObject m = messages.get(a);
+                if (m == null || m.getId() <= 0) {
+                    continue;
+                }
+                helper.processForwardFromMyName(m, selfId, 0, 0, null);
+                count++;
+            }
+            if (count > 0) {
+                createUndoView();
+                if (undoView != null) {
+                    undoView.showWithAction(selfId, UndoView.ACTION_FWD_MESSAGES, count);
+                }
+            }
+        } else if (noQuote) {
+            forwardMessages(messages, true, true, 0, selfId, 0, 0, null);
+            createUndoView();
+            if (undoView != null) {
+                undoView.showWithAction(selfId, UndoView.ACTION_FWD_MESSAGES, messages.size());
+            }
+        } else {
+            forwardMessages(messages, false, true, 0, selfId, 0, 0, null);
+            createUndoView();
+            if (undoView != null) {
+                undoView.showWithAction(selfId, UndoView.ACTION_FWD_MESSAGES, messages.size());
+            }
+        }
     }
 
     public boolean shouldShowImport() {
@@ -20929,23 +20981,29 @@ public class ChatActivity extends BaseFragment implements
                 ActionBarMenuSubItem saveToDownloadsItem = null;
                 ActionBarMenuSubItem saveMessageItem = null;
                 ActionBarMenuSubItem forwardNoQuoteItem = null;
+                ActionBarMenuSubItem saveNoQuoteItem = null;
                 ActionBarMenuSubItem starItem = null;
                 if (actionModeOtherItem != null) {
                     saveToDownloadsItem = actionModeOtherItem.getSubItem(save_to);
                     saveMessageItem = actionModeOtherItem.getSubItem(nkbtn_savemessage);
                     forwardNoQuoteItem = actionModeOtherItem.getSubItem(nkbtn_forward_noquote);
+                    saveNoQuoteItem = actionModeOtherItem.getSubItem(nkbtn_save_noquote);
                     starItem = actionModeOtherItem.getSubItem(star);
                 }
 
                 boolean noforwards = isPeerNoForwards() || hasSelectedNoforwardsMessage();
                 boolean canForward = chatMode != MODE_SCHEDULED && cantForwardMessagesCount == 0 && !noforwards;
                 boolean showForward = !NaConfig.INSTANCE.getDisableActionBarButtonForward().Bool();
+                boolean saveRestricted = NaConfig.INSTANCE.getSaveFromRestricted().Bool();
 
                 if (forwardNoQuoteItem != null) {
                     forwardNoQuoteItem.setVisibility(canForward && NaConfig.INSTANCE.getShowNoQuoteForward().Bool());
                 }
+                if (saveNoQuoteItem != null) {
+                    saveNoQuoteItem.setVisibility((canForward || saveRestricted) && NaConfig.INSTANCE.getSaveNoQuoteToSaved().Bool());
+                }
                 if (saveMessageItem != null) {
-                    saveMessageItem.setVisibility(canForward);
+                    saveMessageItem.setVisibility(canForward || saveRestricted);
                 }
 
                 createBottomMessagesActionButtons();
@@ -46863,8 +46921,10 @@ public class ChatActivity extends BaseFragment implements
             }
         } else if (id == nkbtn_savemessage) {
             ArrayList<MessageObject> messages = getSelectedMessages();
-            forwardMessages(messages, false, true, 0, UserConfig.getInstance(currentAccount).getClientUserId(), 0, 0, null);
-            undoView.showWithAction(getUserConfig().getClientUserId(), UndoView.ACTION_FWD_MESSAGES, messages.size());
+            nkSaveToSaved(messages, false);
+        } else if (id == nkbtn_save_noquote) {
+            ArrayList<MessageObject> messages = getSelectedMessages();
+            nkSaveToSaved(messages, true);
         } else if (id == nkbtn_hide) {
             ArrayList<MessageObject> messages = getSelectedMessages();
             for (MessageObject message : messages) {
@@ -46980,6 +47040,21 @@ public class ChatActivity extends BaseFragment implements
             showDialog(builder.create());
         } else if (id == nkheaderbtn_share_key) {
             selectAndShareMyKey(new Intent());
+        } else if (id == nkbtn_export_history) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.ExportChatHistory));
+            builder.setMessage(LocaleController.getString(R.string.ExportChatHistoryMessage));
+            android.widget.CheckBox checkbox = new android.widget.CheckBox(getParentActivity());
+            checkbox.setText(LocaleController.getString(R.string.ExportIncludeMedia));
+            checkbox.setChecked(true);
+            checkbox.setPadding(AndroidUtilities.dp(20), AndroidUtilities.dp(10), AndroidUtilities.dp(20), AndroidUtilities.dp(10));
+            builder.setView(checkbox);
+            builder.setPositiveButton(LocaleController.getString(R.string.OK), (d, w) -> {
+                String exportTitle = currentChat != null && currentChat.title != null ? currentChat.title : "";
+                HistoryExporter.export(currentAccount, dialog_id, exportTitle, checkbox.isChecked(), getParentActivity());
+            });
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            showDialog(builder.create());
         } else if (id == nkheaderbtn_show_pinned) {
             SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
             preferences.edit().remove("pin_" + dialog_id).apply();
@@ -47108,8 +47183,17 @@ public class ChatActivity extends BaseFragment implements
                 } else {
                     messages.add(selectedObject);
                 }
-                forwardMessages(messages, false, true, 0, getUserConfig().getClientUserId(), 0, 0, null);
-                undoView.showWithAction(getUserConfig().getClientUserId(), UndoView.ACTION_FWD_MESSAGES, messages.size());
+                nkSaveToSaved(messages, false);
+                break;
+            }
+            case nkbtn_save_noquote: {
+                ArrayList<MessageObject> messages = new ArrayList<>();
+                if (selectedObjectGroup != null) {
+                    messages.addAll(selectedObjectGroup.messages);
+                } else {
+                    messages.add(selectedObject);
+                }
+                nkSaveToSaved(messages, true);
                 break;
             }
             case nkbtn_sharemessage: {
@@ -49612,7 +49696,7 @@ public class ChatActivity extends BaseFragment implements
                 }
 
                 boolean noforward = getMessagesController().isChatNoForwards(currentChat);
-                boolean noforwardOverride = noforward && !NekoXConfig.disableFlagSecure && !NaConfig.INSTANCE.getForceCopy().Bool();
+                boolean noforwardOverride = noforward && !NekoXConfig.disableFlagSecure && !NaConfig.INSTANCE.getForceCopy().Bool() && !NaConfig.INSTANCE.getSaveFromRestricted().Bool();
 
                 final boolean canForward = !selectedObject.isSponsored()
                     && !isQuickRepliesOrWelcomeMessagesMode()
@@ -49651,10 +49735,15 @@ public class ChatActivity extends BaseFragment implements
                     }
                     if (!UserObject.isUserSelf(currentUser) && NekoConfig.showAddToSavedMessages.Bool()) {
                         if (!noforwardOverride) {
-                            items.add(LocaleController.getString(R.string.AddToSavedMessages));
+                            items.add(LocaleController.getString(R.string.SaveToSavedShort));
                             options.add(nkbtn_savemessage);
                             icons.add(R.drawable.msg_saved);
                         }
+                    }
+                    if (!UserObject.isUserSelf(currentUser) && NaConfig.INSTANCE.getSaveNoQuoteToSaved().Bool() && !noforwardOverride) {
+                        items.add(LocaleController.getString(R.string.SaveNQ));
+                        options.add(nkbtn_save_noquote);
+                        icons.add(R.drawable.msg_forward_noquote);
                     }
                     boolean allowRepeat = currentUser != null
                             || (currentChat != null && ChatObject.canSendMessages(currentChat));

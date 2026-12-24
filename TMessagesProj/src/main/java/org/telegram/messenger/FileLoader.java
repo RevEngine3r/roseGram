@@ -1124,7 +1124,7 @@ public class FileLoader extends BaseController {
             }
             if (parentObject instanceof MessageObject) {
                 messageObject = (MessageObject) parentObject;
-                if (messageObject.isRoundVideo() || messageObject.isVoice() || messageObject.isAnyKindOfSticker() || messageObject.messageOwner.noforwards) {
+                if (messageObject.isRoundVideo() || messageObject.isVoice() || messageObject.isAnyKindOfSticker() || messageObject.messageOwner.noforwards && !xyz.nextalone.nagram.NaConfig.INSTANCE.getDisableFlagSecure().Bool() && !xyz.nextalone.nagram.NaConfig.INSTANCE.getForceCopy().Bool() && !xyz.nextalone.nagram.NaConfig.INSTANCE.getSaveFromRestricted().Bool()) {
                     return false;
                 }
             } else {

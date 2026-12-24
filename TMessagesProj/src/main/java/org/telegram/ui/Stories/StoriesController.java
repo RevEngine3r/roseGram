@@ -289,6 +289,10 @@ public class StoriesController {
     }
 
     public void loadStories() {
+        if (NaConfig.INSTANCE.getDisableStories().Bool()) {
+            firstLoad = false;
+            return;
+        }
         if (firstLoad) {
             loadingFromDatabase = true;
             storiesStorage.getAllStories(allStories -> {
@@ -378,6 +382,9 @@ public class StoriesController {
     }
 
     private void loadFromServer(boolean hidden) {
+        if (NaConfig.INSTANCE.getDisableStories().Bool()) {
+            return;
+        }
         if ((hidden && loadingFromServerHidden) || (!hidden && loadingFromServer) || loadingFromDatabase) {
             return;
         }

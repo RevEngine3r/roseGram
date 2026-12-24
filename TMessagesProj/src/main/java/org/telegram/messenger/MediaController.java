@@ -147,6 +147,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     private native int startRecord(String path, int sampleRate);
 
+    public static native void setVoiceBitrate(int bps);
+
+    public static void applyVoiceQuality() {
+        int[] rates = {0, 16, 24, 48, 64, 96, 128};
+        int idx = xyz.nextalone.nagram.NaConfig.INSTANCE.getVoiceQuality().Int();
+        setVoiceBitrate(idx > 0 && idx < rates.length ? rates[idx] * 1000 : 0);
+    }
+
     private native int writeFrame(ByteBuffer frame, int len);
 
     private native void stopRecord();
@@ -4621,6 +4629,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             long monoForumPeerId,
             MessageSuggestionParams suggestionParams
     ) {
+        applyVoiceQuality();
         audioRecorderV2Active = true;
         audioRecorderV2Stopping = false;
         audioRecorderV2VoiceOnce = false;
@@ -5307,6 +5316,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     public void startRecording(int currentAccount, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem replyStory, int guid, boolean manual, SendMessageChatArguments sendMessageChatArguments, long monoForumPeerId, MessageSuggestionParams suggestionParams) {
+        applyVoiceQuality();
         boolean paused = false;
         if (playingMessageObject != null && isPlayingMessage(playingMessageObject) && !isMessagePaused()) {
             paused = true;
