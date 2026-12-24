@@ -554,12 +554,10 @@ object ProxyUtil {
             return
         }
         var cancelled = false
-        val dialog = android.app.AlertDialog.Builder(ctx)
-            .setTitle(LocaleController.getString(R.string.ProxySubscriptions))
-            .setMessage(LocaleController.getString(R.string.UpdatingSubscriptions))
-            .setNegativeButton(LocaleController.getString(R.string.Cancel)) { _, _ -> cancelled = true }
-            .setCancelable(false)
-            .show()
+        BottomProgress.show(LocaleController.getString(R.string.UpdatingSubscriptions), LocaleController.getString(R.string.Cancel)) {
+            cancelled = true
+            BottomProgress.dismiss()
+        }
         var index = 0
         var totalAdded = 0
         var failures = 0
@@ -567,19 +565,18 @@ object ProxyUtil {
         step = {
             if (!cancelled) {
                 if (index >= urls.size) {
-                    dialog.dismiss()
-                    if (urls.size == 1 && failures > 0) {
-                        showToast(LocaleController.getString(R.string.ProxySubscriptionFailed))
-                    } else if (totalAdded == 0) {
-                        showToast(LocaleController.getString(R.string.NoNewProxiesFound))
-                    } else {
-                        showToast(LocaleController.getString(R.string.ImportedProxies) + ": " + totalAdded)
+                    val result = when {
+                        urls.size == 1 && failures > 0 -> LocaleController.getString(R.string.ProxySubscriptionFailed)
+                        totalAdded == 0 -> LocaleController.getString(R.string.NoNewProxiesFound)
+                        else -> LocaleController.getString(R.string.ImportedProxies) + ": " + totalAdded
                     }
+                    BottomProgress.finish(result)
                 } else {
+                    BottomProgress.update(LocaleController.getString(R.string.UpdatingSubscriptions) + " (${index + 1}/${urls.size})", index.toFloat() / urls.size)
                     val url = urls[index]
-                    dialog.setMessage(LocaleController.getString(R.string.UpdatingSubscriptions) + " (${index + 1}/${urls.size}):\n$url")
                     fetchText(url) { text, error ->
                         UIUtil.runOnUIThread {
+                            if (cancelled) return@runOnUIThread
                             if (error == null && text != null) {
                                 totalAdded += importProxiesFromText(text)
                             } else {
@@ -592,6 +589,6 @@ object ProxyUtil {
                 }
             }
         }
-        step()
+        UIUtil.runOnUIThread { step() }
     }
 }

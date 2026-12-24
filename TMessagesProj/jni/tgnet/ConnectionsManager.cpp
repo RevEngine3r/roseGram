@@ -218,6 +218,42 @@ void ConnectionsManager::select() {
     for (auto connection : activeConnectionsCopy) {
         connection->checkTimeout(now);
     }
+    for (auto iter = proxyActiveChecks.begin(); iter != proxyActiveChecks.end();) {
+        ProxyCheckInfo *proxyCheckInfo = iter->get();
+        if (proxyCheckInfo->expireTimeMillis == 0 || now <= proxyCheckInfo->expireTimeMillis) {
+            iter++;
+            continue;
+        }
+        proxyCheckInfo->expireTimeMillis = 0;
+        if (LOGS_ENABLED) DEBUG_D("proxy check timed out for %" PRId64, proxyCheckInfo->pingId);
+        bool found = false;
+        for (auto iter2 = runningRequests.begin(); iter2 != runningRequests.end(); iter2++) {
+            Request *request = iter2->get();
+            if (request->requestToken == proxyCheckInfo->requestToken) {
+                request->completed = true;
+                DEBUG_D("4) erase request %d 0x%" PRIx64, request->requestToken, request->messageId);
+                runningRequests.erase(iter2);
+                found = true;
+                break;
+            }
+        }
+        if (found) {
+            proxyCheckInfo->onRequestTime(-1);
+        }
+        Datacenter *proxyDatacenter = getDatacenterWithId(DEFAULT_DATACENTER_ID);
+        if (proxyDatacenter != nullptr) {
+            Connection *connection = proxyDatacenter->getProxyConnection((uint8_t) proxyCheckInfo->connectionNum, false, false);
+            if (connection != nullptr) {
+                connection->closeSocket(1, -1);
+            }
+        }
+        iter = proxyActiveChecks.erase(iter);
+        if (!proxyCheckQueue.empty()) {
+            std::unique_ptr<ProxyCheckInfo> next = std::move(proxyCheckQueue[0]);
+            proxyCheckQueue.erase(proxyCheckQueue.begin());
+            scheduleCheckProxyInternal(next.release());
+        }
+    }
 
     Datacenter *datacenter = getDatacenterWithId(currentDatacenterId);
     if (pushConnectionEnabled) {
@@ -3997,6 +4033,7 @@ void ConnectionsManager::checkProxyInternal(ProxyCheckInfo *proxyCheckInfo) {
             if (proxyCheckInfo->address != "ping.neko") connection->setOverrideProxy(proxyCheckInfo->address, proxyCheckInfo->port, proxyCheckInfo->username, proxyCheckInfo->password, proxyCheckInfo->secret);
             connection->suspendConnection();
             proxyCheckInfo->connectionNum = freeConnectionNum;
+            proxyCheckInfo->expireTimeMillis = getCurrentTimeMonotonicMillis() + PROXY_CHECK_TIMEOUT_MILLIS;
             auto request = new TL_ping();
             request->ping_id = proxyCheckInfo->pingId;
             proxyCheckInfo->requestToken = sendRequest(request, nullptr, nullptr, nullptr, RequestFlagEnableUnauthorized | RequestFlagWithoutLogin, proxyCheckInfo->address != "ping.neko" ? DEFAULT_DATACENTER_ID : proxyCheckInfo->port, connectionType, true, 0);

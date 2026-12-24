@@ -8,7 +8,7 @@ import java.util.ArrayDeque;
 public final class WebProxyConnectionTester {
 
     private static final long READY_TIMEOUT = 10_000;
-    private static final long NATIVE_CHECK_TIMEOUT = 20_000;
+    private static final long NATIVE_CHECK_TIMEOUT = 12_000;
 
     private static volatile WebProxyConnectionTester instance;
 

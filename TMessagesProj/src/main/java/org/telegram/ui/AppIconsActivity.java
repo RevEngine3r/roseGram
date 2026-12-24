@@ -34,34 +34,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class AppIconsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+public class AppIconsActivity extends BaseFragment {
 
     private final List<LauncherIconController.LauncherIcon> icons = new ArrayList<>(Arrays.asList(LauncherIconController.LauncherIcon.values()));
     private RecyclerListView listView;
+    private int selectedIndex = -1;
 
     @Override
     protected boolean useSimpleActionBar() {
         return true;
-    }
-
-    @Override
-    public boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        NotificationCenter.getGlobalInstance().addObserver(this, NotificationCenter.showBulletin);
-        return true;
-    }
-
-    @Override
-    public void onFragmentDestroy() {
-        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.showBulletin);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public void didReceivedNotification(int id, int account, Object... args) {
-        if (id == NotificationCenter.showBulletin && args.length > 1 && args[0] instanceof Integer && (Integer) args[0] == Bulletin.TYPE_APP_ICON && listView != null && listView.getAdapter() != null) {
-            listView.getAdapter().notifyDataSetChanged();
-        }
     }
 
     @Override
@@ -87,14 +68,20 @@ public class AppIconsActivity extends BaseFragment implements NotificationCenter
         listView.setVerticalScrollBarEnabled(false);
         listView.setPadding(AndroidUtilities.dp(12), 0, AndroidUtilities.dp(12), AndroidUtilities.dp(12));
         listView.setClipToPadding(false);
+        // Change animations snapshot these custom-drawn cells into temp layers, which smears the grid.
+        listView.setItemAnimator(null);
+        selectedIndex = icons.indexOf(LauncherIconController.getCurrentIcon());
         listView.setAdapter(new IconsAdapter());
         listView.setOnItemClickListener((view, position) -> {
-            LauncherIconController.LauncherIcon icon = icons.get(position);
-            if (LauncherIconController.isEnabled(icon)) {
+            if (position == selectedIndex) {
                 return;
             }
+            LauncherIconController.LauncherIcon icon = icons.get(position);
             LauncherIconController.setIcon(icon);
-            listView.getAdapter().notifyDataSetChanged();
+            int previous = selectedIndex;
+            selectedIndex = position;
+            listView.getAdapter().notifyItemChanged(previous);
+            listView.getAdapter().notifyItemChanged(position);
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_APP_ICON, icon);
         });
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
@@ -111,7 +98,7 @@ public class AppIconsActivity extends BaseFragment implements NotificationCenter
 
         @Override
         public void onBindViewHolder(@NonNull IconHolder holder, int position) {
-            holder.bind(icons.get(position), LauncherIconController.isEnabled(icons.get(position)));
+            holder.bind(icons.get(position), position == selectedIndex);
         }
 
         @Override

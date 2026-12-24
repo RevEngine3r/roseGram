@@ -46953,12 +46953,8 @@ public class ChatActivity extends BaseFragment implements
         }
         List<String> links = new ArrayList<>(ProxyUtil.extractProxyLinks(joined.toString()));
         List<SharedConfig.ProxyInfo> candidates = ProxyUtil.parseProxyLinks(links);
-        android.app.AlertDialog progressDialog = new android.app.AlertDialog.Builder(getParentActivity())
-                .setTitle(LocaleController.getString(R.string.ImportProxiesFromChat))
-                .setMessage(LocaleController.getString(R.string.Loading))
-                .create();
-        progressDialog.show();
-        ProxyBatchTester.testAndAdd(getParentActivity(), currentAccount, candidates, NaConfig.INSTANCE.getProxyImportLimit().Int(), progressDialog);
+        Collections.reverse(candidates);
+        ProxyBatchTester.testAndAdd(currentAccount, candidates, NaConfig.INSTANCE.getProxyImportLimit().Int());
     }
 
     private void nkbtn_onclick_actionbar(int id) {
@@ -46966,6 +46962,7 @@ public class ChatActivity extends BaseFragment implements
         // from ActionBar & Header ( without text_* )
         // should hide shit action bar after done
         if (id == nkheaderbtn_test_chat_proxies) {
+            ProxyBatchTester.showLoading();
             nkSearchChatProxies(nkProxySearchQueries[0], 0, 0, new ArrayList<>());
         } else if (id == nkbtn_forward_noquote) {
             noForwardQuote = id == nkbtn_forward_noquote;
@@ -47501,7 +47498,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                 }
                 List<SharedConfig.ProxyInfo> candidates = ProxyUtil.parseProxyLinks(proxyLinks);
-                ProxyBatchTester.testAndAdd(getParentActivity(), currentAccount, candidates, NaConfig.INSTANCE.getProxyImportLimit().Int(), null);
+                ProxyBatchTester.testAndAdd(currentAccount, candidates, NaConfig.INSTANCE.getProxyImportLimit().Int());
                 break;
             }
         }

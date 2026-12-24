@@ -51,3 +51,15 @@ Date: 2026-12-24
 `AppIcon*` strings, all Nagram activity-aliases. Notification/intro branding assets
 (`nagram_notification`, `nagram_logo`, base splash `ic_nagram_animated`) were intentionally kept
 — they are not launcher icons.
+
+## 2026-12-25 grid rendering fix
+
+- Symptom: selecting an icon "wiped" the whole grid (smear/blank tiles, "finger on cake").
+  Cause: tap + the fragment's own `showBulletin` observer called `notifyDataSetChanged()`,
+  and the default RecyclerView ItemAnimator snapshots these custom-drawn cells (clipPath +
+  out-of-bounds foreground in `AdaptiveIconImageView.draw`) into transient change-animation
+  layers, which renders them as smeared/empty bitmaps.
+- `AppIconsActivity` now: `setItemAnimator(null)`, tracks `selectedIndex`, notifies only the
+  old + new cells, binds selection from `selectedIndex` instead of a
+  `PackageManager.getComponentEnabledSetting` binder call per bind, and no longer subscribes
+  to its own bulletin notification.

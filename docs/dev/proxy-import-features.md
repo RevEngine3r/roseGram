@@ -58,3 +58,13 @@
 - `messages.search` 只覆盖服务端可搜的文本消息；极老消息（未同步索引）可能搜不到。10 页 × 100 条上限是有意为之，防止大频道超时。
 - `checkProxy` 对不可达代理的超时由 native 层决定（通常 ~8s/个）；50 条代理一轮在并发 4 下约需 1-2 分钟。
 - 达到上限后停止测试，剩余候选不再验证。
+
+## 2026-12-25 测试提速与卡死修复
+
+- 卡死根因:native `proxyActiveChecks` 只有 4 个槽位(`PROXY_CONNECTIONS_COUNT`),一个"连接成功但不回 ping"的代理会把槽位占满(连接层 25s 超时不覆盖收不到 pong 的情形),Java 侧回调永不返回,批量测试对话框停在最后几条(如 34 tested / 3 working)。
+- `TMessagesProj/jni/tgnet/ConnectionsManager.cpp` `select()` 新增每轮扫描:超过 `PROXY_CHECK_TIMEOUT_MILLIS`(10s,定义在 `Defines.h`)未完成的检查强制失败,清理请求、`closeSocket` 掉卡住的连接、释放槽位并拉取下一个排队检查。判定标准不变(完整握手 + ping/pong RTT),只加速"死代理"的失败路径。
+- `ProxyBatchTester.kt` 增加 30s Java 看门狗(仅非 WEB 类型;WEB 走单实例 WebView 桥,排队等待不是代理故障,不误判),保证流程永不假死。
+- 2026-12-25 补:测试全面改为**非阻塞底部进度条**(`BottomProgress.kt`,基于 `Bulletin.ProgressLayout` + `BulletinWindow`,Telegram 风格):不再弹模态对话框,进度实时刷新(已测/总数/可用),带 **取消** 按钮,完成/失败后短暂显示结果自动消失;频道搜索阶段先显示 "Loading" 条(60s 兜底自动收起)。测试在应用切后台后仍继续(状态在独立 Session,不依赖 Activity)。
+- `ProxyUtil.updateSubscriptions` 订阅更新同样改用 `BottomProgress`,不再弹对话框。
+- 频道导入候选顺序反转为**从后往前**测试(`Collections.reverse`),最新发布的代理优先。
+- `WebProxyConnectionTester.NATIVE_CHECK_TIMEOUT` 20s → 12s(对齐新的 10s native 检查期限)。

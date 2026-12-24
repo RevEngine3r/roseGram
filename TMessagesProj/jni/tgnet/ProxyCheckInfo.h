@@ -29,6 +29,7 @@ public:
     std::string password;
     std::string secret;
     int64_t pingId = 0;
+    int64_t expireTimeMillis = 0;
     onRequestTimeFunc onRequestTime;
     int32_t instanceNum = 0;
 
