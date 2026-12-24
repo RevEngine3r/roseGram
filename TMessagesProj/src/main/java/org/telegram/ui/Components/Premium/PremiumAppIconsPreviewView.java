@@ -12,7 +12,6 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.Theme;
-import org.telegram.ui.Cells.AppIconsSelectorCell;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.LauncherIconController;
@@ -32,13 +31,12 @@ public class PremiumAppIconsPreviewView extends FrameLayout implements PagerHead
 
         this.resourcesProvider = resourcesProvider;
 
-        for (LauncherIconController.LauncherIcon icon : LauncherIconController.LauncherIcon.values()) {
-            if (icon.premium) {
-                icons.add(icon);
-            }
-            if (icons.size() == 3) {
-                break;
-            }
+        for (LauncherIconController.LauncherIcon icon : new LauncherIconController.LauncherIcon[]{
+                LauncherIconController.LauncherIcon.NOX,
+                LauncherIconController.LauncherIcon.NOVA,
+                LauncherIconController.LauncherIcon.TURBO,
+        }) {
+            icons.add(icon);
         }
 
         if (icons.size() < 3) {
@@ -125,7 +123,7 @@ public class PremiumAppIconsPreviewView extends FrameLayout implements PagerHead
         bottomLeftIcon.particlesScale = p;
     }
 
-    private class AdaptiveIconImageView extends AppIconsSelectorCell.AdaptiveIconImageView {
+    private class AdaptiveIconImageView extends org.telegram.ui.Components.AdaptiveIconImageView {
 
         StarParticlesView.Drawable drawable = new StarParticlesView.Drawable(20);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -158,7 +156,7 @@ public class PremiumAppIconsPreviewView extends FrameLayout implements PagerHead
             canvas.restore();
             invalidate();
             AndroidUtilities.rectTmp.set(0, 0, getWidth(), getHeight());
-            canvas.drawRoundRect(AndroidUtilities.rectTmp, AndroidUtilities.dp(AppIconsSelectorCell.ICONS_ROUND_RADIUS), AndroidUtilities.dp(AppIconsSelectorCell.ICONS_ROUND_RADIUS), paint);
+            canvas.drawRoundRect(AndroidUtilities.rectTmp, AndroidUtilities.dp(AdaptiveIconImageView.ICONS_ROUND_RADIUS), AndroidUtilities.dp(AdaptiveIconImageView.ICONS_ROUND_RADIUS), paint);
 
             super.draw(canvas);
         }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background colors for the ported exteraGram app icons. -->
+<resources>
+    <color name="ic_background">#E83030</color>
+    <color name="ic_background_sus">#FFDE2A</color>
+    <color name="ic_background_cyberpunk">#0C0E15</color>
+    <color name="ic_background_monet">#3390EC</color>
+    <color name="ic_foreground_monet">#FFFFFF</color>
+</resources>

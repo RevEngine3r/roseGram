@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "454087305870",
-    "project_id": "nekogram-2753b",
-    "storage_bucket": "nekogram-2753b.appspot.com"
+    "project_number": "755465499342",
+    "project_id": "rosegram-7c783",
+    "storage_bucket": "rosegram-7c783.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:454087305870:android:5c8d8e9f3a9a0e37eb37df",
+        "mobilesdk_app_id": "1:755465499342:android:4bdd5ff07cc7bf0e22969f",
         "android_client_info": {
-          "package_name": "xyz.nextalone.nagram"
+          "package_name": "r.messenger.ros3gram"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "454087305870-i68bog5e0h2uq2553friqpl7ullqnuuo.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCPNxXY201baapXdQZCpdhLYVJ8LYN1bK8"
+          "current_key": "AIzaSyC_MlqaHp1PSLZUP60lpwztNkzoUABvsh4"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "454087305870-i68bog5e0h2uq2553friqpl7ullqnuuo.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

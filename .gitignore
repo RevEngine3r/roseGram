@@ -31,3 +31,7 @@ TMessagesProj/jni/ffmpeg/build_android
 # local signing keys and release credentials — never commit
 TMessagesProj/rosegram-release.keystore
 bin/scripts/release.env
+
+# reference app clones and scratch build logs — never commit
+/examples/
+*.log

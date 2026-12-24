@@ -15,13 +15,13 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
-import org.telegram.ui.Cells.AppIconsSelectorCell;
+import org.telegram.ui.Components.AdaptiveIconImageView;
 import org.telegram.ui.LauncherIconController;
 
 @SuppressLint("ViewConstructor")
 public class AppIconBulletinLayout extends Bulletin.ButtonLayout {
 
-    public final AppIconsSelectorCell.AdaptiveIconImageView imageView = new AppIconsSelectorCell.AdaptiveIconImageView(getContext());
+    public final AdaptiveIconImageView imageView = new AdaptiveIconImageView(getContext());
     public final TextView textView = new TextView(getContext());
 
     public AppIconBulletinLayout(@NonNull Context context, LauncherIconController.LauncherIcon icon, Theme.ResourcesProvider resourcesProvider) {
