@@ -69,7 +69,8 @@ jobs:
       CCACHE_MAXSIZE: "5G"
       CCACHE_HARDLINK: "true"
       NATIVE_TARGET: arm64-v8a
-      KEYSTORE_FILE: TMessagesProj/rosegram-release.keystore
+      # build.gradle resolves this via project.file() inside TMessagesProj/
+      KEYSTORE_FILE: rosegram-release.keystore
       ALIAS_NAME: ${{ secrets.ALIAS_NAME }}
       KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
       ALIAS_PASS: ${{ secrets.ALIAS_PASS }}
@@ -112,7 +113,7 @@ jobs:
             echo "::error::ROSEGRAM_KEYSTORE_B64 secret is not set, cannot sign the release."
             exit 1
           fi
-          echo "$KEYSTORE_B64" | base64 -d > "$KEYSTORE_FILE"
+          echo "$KEYSTORE_B64" | base64 -d > "TMessagesProj/$KEYSTORE_FILE"
       - name: Configure Gradle
         env:
           LOCAL_PROPERTIES_B64: ${{ secrets.LOCAL_PROPERTIES }}
