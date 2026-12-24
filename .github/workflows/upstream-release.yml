@@ -1,0 +1,173 @@
+name: Upstream sync release
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: 'Build even when upstream has no new commits'
+        type: boolean
+        default: false
+
+env:
+  UPSTREAM_REPO: NextAlone/Nagram
+  UPSTREAM_BRANCH: master
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Check upstream and merge
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      merge_sha: ${{ steps.merge.outputs.sha }}
+      upstream_sha: ${{ steps.check.outputs.upstream_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Fetch upstream
+        run: |
+          git remote add upstream "https://github.com/${UPSTREAM_REPO}.git"
+          git fetch --depth=50 upstream "$UPSTREAM_BRANCH"
+          echo "UPSTREAM_SHA=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+      - name: Detect new upstream commits
+        id: check
+        run: |
+          echo "upstream_sha=$UPSTREAM_SHA" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "$UPSTREAM_SHA" HEAD; then
+            echo "Upstream $UPSTREAM_SHA already contained in HEAD."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git log --oneline HEAD.."$UPSTREAM_SHA" | head -50
+          fi
+      - name: Merge upstream into main
+        if: steps.check.outputs.changed == 'true'
+        id: merge
+        run: |
+          git config user.name "RevEngine3r"
+          git config user.email "91720115+RevEngine3r@users.noreply.github.com"
+          if ! git merge --no-edit "$UPSTREAM_SHA"; then
+            git merge --abort
+            echo "::error::Upstream merge conflicts, sync stopped. Merge manually and re-run."
+            exit 1
+          fi
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build arm64 release
+    runs-on: ubuntu-latest
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.force_build)
+    env:
+      CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
+      CCACHE_NOHASHDIR: "true"
+      CCACHE_MAXSIZE: "5G"
+      CCACHE_HARDLINK: "true"
+      NATIVE_TARGET: arm64-v8a
+      KEYSTORE_FILE: TMessagesProj/rosegram-release.keystore
+      ALIAS_NAME: ${{ secrets.ALIAS_NAME }}
+      KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+      ALIAS_PASS: ${{ secrets.ALIAS_PASS }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: 'recursive'
+          ref: ${{ needs.sync.outputs.merge_sha }}
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Setup Android SDK Tools
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+      - name: Set up ccache
+        uses: hendrikmuhs/ccache-action@v1
+        with:
+          append-timestamp: false
+          key: native-arm64
+          max-size: 5G
+      - name: Install NDK
+        run: |
+          echo "y" | sdkmanager --install "ndk;27.2.12479018" --sdk_root=${ANDROID_HOME} &> /dev/null
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
+          echo "ndk.dir=${ANDROID_HOME}/ndk/27.2.12479018" >> local.properties
+      - name: Restore signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ROSEGRAM_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::ROSEGRAM_KEYSTORE_B64 secret is not set, cannot sign the release."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$KEYSTORE_FILE"
+      - name: Configure Gradle
+        env:
+          LOCAL_PROPERTIES_B64: ${{ secrets.LOCAL_PROPERTIES }}
+        run: |
+          if [ -n "$LOCAL_PROPERTIES_B64" ]; then
+            echo "$LOCAL_PROPERTIES_B64" | base64 -d >> local.properties
+          fi
+          # Unique build timestamp: same-version builds still compare newer.
+          echo "BUILD_TS=$(date +%s%3N)" >> "$GITHUB_ENV"
+          sed -i "s/^APP_BUILD_TIMESTAMP=.*/APP_BUILD_TIMESTAMP=$(date +%s%3N)/" gradle.properties
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Release Build
+        run: |
+          ./gradlew TMessagesProj:assembleRelease --build-cache --no-configuration-cache
+          APK=$(find TMessagesProj/build/outputs/apk/release -name '*arm64-v8a*.apk' | head -1)
+          test -f "$APK"
+          echo "APK=$APK" >> "$GITHUB_ENV"
+      - name: Read APK version
+        id: ver
+        run: |
+          python3 bin/scripts/apk_version.py "$APK" > "$RUNNER_TEMP/apk-version"
+          cat "$RUNNER_TEMP/apk-version" >> "$GITHUB_OUTPUT"
+      - name: GitHub Release
+        id: gh_release
+        run: |
+          TAG="v${{ steps.ver.outputs.version }}-${{ env.BUILD_TS }}"
+          gh release create "$TAG" "$APK" \
+            --title "RoseGram ${{ steps.ver.outputs.version }} (${{ steps.ver.outputs.build }}) arm64-v8a" \
+            --notes "Automated arm64-v8a release built from upstream ${{ env.UPSTREAM_REPO }} \`${{ needs.sync.outputs.upstream_sha }}\`."
+          echo "url=https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_OUTPUT"
+          # The channel bot fetches the APK by URL: Bot API caps local uploads at 50 MB.
+          echo "asset=https://github.com/${{ github.repository }}/releases/download/$TAG/$(basename "$APK")" >> "$GITHUB_OUTPUT"
+      # The in-app updater (@ros3Gram, id 5681384965) reads APK documents and
+      # one "#updatetest{json}" message per release from ROSEGRAM_CHANNEL_ID.
+      - name: Post APK to RoseGram updates channel
+        env:
+          BOT_TOKEN: ${{ secrets.ROSEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ vars.ROSEGRAM_CHANNEL_ID }}
+          ASSET_URL: ${{ steps.gh_release.outputs.asset }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
+            echo "::notice::ROSEGRAM_BOT_TOKEN or ROSEGRAM_CHANNEL_ID not set, skipped channel post."
+            exit 0
+          fi
+          API="https://api.telegram.org/bot${BOT_TOKEN}"
+          # The APK document first so its message id can go into the metadata.
+          RESP=$(curl -sf "$API/sendDocument" -F chat_id="$CHAT_ID" -F document="$ASSET_URL" \
+            -F caption="RoseGram ${{ steps.ver.outputs.version }} (${{ steps.ver.outputs.build }}) arm64-v8a")
+          DOC_ID=$(echo "$RESP" | jq -r '.result.message_id')
+          # url stays empty so the popup offers in-channel APK download.
+          JSON=$(jq -nc \
+            --arg v "${{ steps.ver.outputs.version }} (${{ steps.ver.outputs.build }})" \
+            --argjson vc "${{ steps.ver.outputs.build }}" \
+            --argjson ts "$BUILD_TS" \
+            --argjson mid "$DOC_ID" \
+            '{can_not_skip:false, version:$v, version_code:$vc, timestamp:$ts,
+              sticker:0, message:$mid, url:"",
+              gcm:{"armeabi-v7a":$mid, "arm64-v8a":$mid}}')
+          curl -sf "$API/sendMessage" -d chat_id="$CHAT_ID" \
+            --data-urlencode "text=#updatetest${JSON}" > /dev/null
+          echo "Published #updatetest metadata pointing at APK document $DOC_ID."

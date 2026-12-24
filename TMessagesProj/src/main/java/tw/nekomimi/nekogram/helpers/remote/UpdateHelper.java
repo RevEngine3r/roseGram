@@ -24,6 +24,16 @@ public class UpdateHelper extends BaseRemoteHelper {
         return InstanceHolder.instance;
     }
 
+    @Override
+    protected long getChannelId() {
+        return ROSEGRAM_CHANNEL_ID;
+    }
+
+    @Override
+    protected String getChannelName() {
+        return ROSEGRAM_CHANNEL_NAME;
+    }
+
     private boolean updateAlways = false;
 
     @Override
@@ -106,7 +116,7 @@ public class UpdateHelper extends BaseRemoteHelper {
         }
         if (response != null) {
             var res = (TLRPC.messages_Messages) response;
-            getMessagesController().removeDeletedMessagesFromArray(CHANNEL_METADATA_ID, res.messages);
+            getMessagesController().removeDeletedMessagesFromArray(getChannelId(), res.messages);
             var messages = new HashMap<Integer, TLRPC.Message>();
             for (var message : res.messages) {
                 messages.put(message.id, message);
@@ -160,7 +170,7 @@ public class UpdateHelper extends BaseRemoteHelper {
             getNewVersionMessagesCallback(delegate, update, null, null);
         } else {
             var req = new TLRPC.TL_channels_getMessages();
-            req.channel = getMessagesController().getInputChannel(CHANNEL_METADATA_ID);
+            req.channel = getMessagesController().getInputChannel(getChannelId());
             req.id = new ArrayList<>(ids.values());
             getConnectionsManager().sendRequest(req, (response1, error1) -> {
                 if (error1 == null) {
