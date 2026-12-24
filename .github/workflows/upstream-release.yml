@@ -136,6 +136,8 @@ jobs:
           cat "$RUNNER_TEMP/apk-version" >> "$GITHUB_OUTPUT"
       - name: GitHub Release
         id: gh_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="v${{ steps.ver.outputs.version }}-${{ env.BUILD_TS }}"
           gh release create "$TAG" "$APK" \
