@@ -77,7 +77,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          submodules: 'recursive'
+          fetch-depth: 1
+      - name: Fetch submodules shallow
+        run: |
+          git -c submodule.fetchJobs=8 submodule update --init --recursive \
+            --depth 1 --shallow-submodules --filter=blob:none
           ref: ${{ needs.sync.outputs.merge_sha }}
       - name: Set up JDK 17
         uses: actions/setup-java@v6
@@ -93,6 +97,7 @@ jobs:
         with:
           append-timestamp: false
           key: native-arm64
+          restore-keys: native-
           max-size: 5G
       - name: Install NDK
         run: |
