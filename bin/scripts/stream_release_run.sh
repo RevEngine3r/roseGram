@@ -5,21 +5,24 @@ cd /d/Sources/Kotlin/roseGram
 REPO_API="repos/RevEngine3r/roseGram"
 LOG=release_run.log
 TOK=$(printf "protocol=https\nhost=github.com\n\n" | git credential fill | grep '^password=' | cut -d= -f2-)
-START=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 api() { curl -s -H "Authorization: Bearer $TOK" "https://api.github.com/$1"; }
 
-RUN=""
-for _ in $(seq 1 40); do
-  sleep 15
+# Newest queued/active dispatch of our workflow (started just before this script).
+RUN=$(api "$REPO_API/actions/runs?event=workflow_dispatch&per_page=10" | python -c "
+import json,sys
+for r in json.load(sys.stdin)['workflow_runs']:
+    if r['path'].endswith('upstream-release.yml') and r['status'] != 'completed':
+        print(r['id']); break")
+if [ -z "$RUN" ]; then
   RUN=$(api "$REPO_API/actions/runs?event=workflow_dispatch&per_page=10" | python -c "
 import json,sys
 for r in json.load(sys.stdin)['workflow_runs']:
-    if r['path'].endswith('upstream-release.yml') and r['created_at'] > '$START':
+    if r['path'].endswith('upstream-release.yml'):
         print(r['id']); break")
-  [ -n "$RUN" ] && break
-done
-[ -z "$RUN" ] && { echo "no dispatched run found after $START" > "$LOG"; exit 1; }
-echo "=== run $START id=$RUN ===" > "$LOG"
+fi
+[ -z "$RUN" ] && { echo "no $NOW: dispatched run of upstream-release.yml found" > "$LOG"; exit 1; }
+echo "=== streaming since $NOW run=$RUN ===" > "$LOG"
 
 prev_steps=""
 offsets=""

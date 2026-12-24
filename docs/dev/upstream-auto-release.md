@@ -2,7 +2,7 @@
 
 `.github/workflows/upstream-release.yml` runs every 6h (cron `17 */6 * * *`, plus manual dispatch):
 
-1. **sync** — fetches `NextAlone/Nagram@master` as `upstream`; if the tip is not yet an
+1. **sync** — fetches `NextAlone/Nagram@main` as `upstream`; if the tip is not yet an
    ancestor of `main` it merges it (identity `RevEngine3r`) and pushes. Conflicts abort the
    merge and fail the run (the fork's own fixes stay intact; re-run after a manual merge).
    Pushes made with the workflow `GITHUB_TOKEN` do not re-trigger `release.yml`.
