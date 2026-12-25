@@ -28,7 +28,11 @@ import java.util.Collections
 
 object ProxyBatchTester {
 
-    private const val CONCURRENCY = 4
+    // Keep below the native PROXY_CONNECTIONS_COUNT (32) so rotation checks keep free slots during a batch.
+    const val MAX_CONCURRENCY = 30
+    @JvmField
+    val CONCURRENCY_OPTIONS = intArrayOf(1, 4, 8, 16, 30)
+
     private const val CHECK_WATCHDOG_MS = 30_000L
     private const val NOTIFY_TAG = "ProxyBatchTest"
     private const val NOTIFY_ID = 73_001
@@ -315,7 +319,8 @@ object ProxyBatchTester {
             if (!isActive()) {
                 return
             }
-            while (running < CONCURRENCY && next < candidates.size && working.size < limit) {
+            val concurrency = SharedConfig.proxyTestConcurrency.coerceIn(1, MAX_CONCURRENCY)
+            while (running < concurrency && next < candidates.size && working.size < limit) {
                 val info = candidates[next++]
                 running++
                 var answered = false

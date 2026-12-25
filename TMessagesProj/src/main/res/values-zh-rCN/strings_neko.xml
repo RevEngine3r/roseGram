@@ -49,6 +49,8 @@
     <string name="ProxyTestProgress">已测试 %1$d / %2$d，可用 %3$d</string>
     <string name="NoProxiesFound">未找到代理链接</string>
     <string name="NoWorkingProxies">没有可用的代理</string>
+    <string name="ProxyTestConcurrencyInfo">并行测速数量。批量导入与清理时会同时测试这么多代理；数量越大越快，但更耗电耗流量。</string>
+    <string name="ProxyTestConcurrencyOption">%1$d</string>
     <string name="ExportChatHistory">导出聊天记录</string>
     <string name="ExportChatHistoryMessage">将当前聊天导出为 HTML 文件，可选择包含已下载的媒体。</string>
     <string name="ExportIncludeMedia">包含媒体文件</string>

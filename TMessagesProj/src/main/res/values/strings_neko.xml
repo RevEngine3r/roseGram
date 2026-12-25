@@ -49,6 +49,8 @@
     <string name="ProxyTestProgress">Tested %1$d of %2$d, working: %3$d</string>
     <string name="NoProxiesFound">No proxy links found</string>
     <string name="NoWorkingProxies">No working proxies found</string>
+    <string name="ProxyTestConcurrencyInfo">Parallel proxy checks. Batch import and cleanup test this many proxies at a time; more is faster but uses more battery and network.</string>
+    <string name="ProxyTestConcurrencyOption">%1$d</string>
     <string name="ExportChatHistory">Export Chat History</string>
     <string name="ExportChatHistoryMessage">Export this chat to an HTML file. You can include downloaded media files.</string>
     <string name="ExportIncludeMedia">Include media</string>

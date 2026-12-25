@@ -24,7 +24,8 @@
 #define DEFAULT_DATACENTER_ID INT_MAX
 #define DC_UPDATE_TIME 60 * 60
 #define TEMP_AUTH_KEY_EXPIRE_TIME 24 * 60 * 60
-#define PROXY_CONNECTIONS_COUNT 4
+// Two slots more than the Java batch tester's max (30) so rotation/failover checks never starve behind a batch.
+#define PROXY_CONNECTIONS_COUNT 32
 #define PROXY_CHECK_TIMEOUT_MILLIS 10000
 #define DOWNLOAD_CONNECTIONS_COUNT 8
 #define UPLOAD_CONNECTIONS_COUNT 8

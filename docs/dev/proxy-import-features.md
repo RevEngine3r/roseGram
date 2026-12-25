@@ -126,3 +126,25 @@
   - `ProxyListActivity`:新增行 `batchProgressRow`(会话存活时为第 0 行,`VIEW_TYPE_BATCH_PROGRESS`/`BatchProgressCell`:进度文本+红色 Cancel+水平进度条),观察 `proxyBatchProgress` → `updateRows(true)`;`onFragmentDestroy` 注销。
   - `ChatActivity`:频道导入入口删掉 `ProxyBatchTester.showLoading()`;`BottomProgress` 保留给订阅更新(`ProxyUtil.updateSubscriptions`)并在 `attachCurrent()` 重挂前先 `(bar.parent as? ViewGroup)?.removeView(bar)`,修掉上述崩溃根因。
 - 验证:重编译安装后复测:频道导入→退出聊天→下拉通知栏应见进行中通知且计数增长;进「设置→数据→代理」顶部横幅同步进度;通知 Cancel/横幅 Cancel 后已入库代理仍在列表;测满 limit 自动停并发结果通知。
+
+## 2026-12-25 并行测速数量可配(默认 30)
+
+- 需求:频道导入测速太慢(固定 4 并发),希望默认 30 并行并允许用户调整。
+- 瓶颈链:Java 侧 `ProxyBatchTester` 固定 `CONCURRENCY=4`;真正硬限制是 native `tgnet` 的 `PROXY_CONNECTIONS_COUNT=4`(`Defines.h`)——`checkProxyInternal` 只有 4 个 `ConnectionTypeProxy` 槽位,多余检查进 `proxyCheckQueue` 串行排队。
+- 改动:
+  - `jni/tgnet/Defines.h`:`PROXY_CONNECTIONS_COUNT` 4→32。这些槽位仅测速使用(真实代理流量走主连接的 socks 覆盖,不占此数组),放大只增加懒创建的 `Connection` 指针槽;保留 2 个余量,批量测试满负荷时轮换/故障切换仍有空闲槽。
+  - `ProxyBatchTester.kt`:删除常量,`schedule()` 每次读 `SharedConfig.proxyTestConcurrency`(`coerceIn(1, 30)`);新增 `MAX_CONCURRENCY=30` 与 UI 用选项表 `CONCURRENCY_OPTIONS={1,4,8,16,30}`。
+  - `SharedConfig`:`proxyTestConcurrency`(存原始个数,默认 30),持久化键 `proxyTestConcurrency`,load 时钳位。
+  - `ProxyListActivity`:「使用代理」开关下新增 info 行 + `SlideChooseView` 行(1/4/8/16/30 at a time),改动即 `saveConfig()`,下一个 `schedule()` 生效(运行中的会话也即时跟随)。
+  - 字符串:`ProxyTestConcurrencyInfo`、`ProxyTestConcurrencyOption`(values + values-zh-rCN)。
+- 注意:30 并发时看门狗 30s、native 超时 10s 不变;WEB 代理仍走串行桥,不受此值影响。后台保活豁免条件(`proxyActiveChecks`/`proxyCheckQueue` 非空)无需改动,槽位变多自动覆盖。
+- 验证:`compileDebugJavaWithJavac` 通过;native 改动需 `assembleDebug`(CMake 重编 libtgnet)后模拟器复测频道导入,速度应显著提升;代理页新行调回 4 应与旧行为一致。
+
+## 2026-12-25 修复:测速横幅点 Cancel 后应用冻结(主线程 CCE)
+
+- 现象:模拟器上点横幅「Cancel」停止批量测速后整个应用假死;ANR dump 214 线程、无 tid=1 main(僵尸冻结签名,同前)。
+- 取证(logcat 23:19:53.281):`FATAL EXCEPTION: main — ClassCastException: ProxyListActivity$BatchProgressCell cannot be cast to TextCheckCell`,栈 `ProxyListActivity.lambda$createView$13(ProxyListActivity.java:575)` ← `RecyclerListView$RecyclerListViewItemClickListener$1$1.run`。
+- 根因(既有竞态,非本次并行改动引入):Cancel 子 View 的 OnClickListener 与 RecyclerListView 自制的 item-click 分发在同一次 UP 中先后入队;cancel 任务先跑→`updateRows(true)` 删掉第 0 行横幅→`useProxyRow` 移到 0;滞后的 item-click 任务拿着**旧 BatchProgressCell 视图 + 新 position 0**,命中 `position == useProxyRow` 分支后强转 TextCheckCell 崩溃。catch-crashes 吞掉后 main 沿 Looper 退出→冻结假象。
+- 修复:`onItemClick` 的 useProxy/rotation 两个 TextCheckCell 分支加 `view instanceof TextCheckCell` 守卫——视图与行号不匹配(陈旧分发)时直接落空,不误触开关也不崩。
+- 附带:并行选项滑块标签由「N at a time」改为纯数字(5 段标签互相重叠),说明文字由上方 info 行承担。
+- 验证:重编重装后复测——批量测速进行中点横幅 Cancel:应用保持响应、横幅消失、已入库代理保留;滑块行显示 1/4/8/16/30 且默认选中 30 无重叠。

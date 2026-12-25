@@ -105,6 +105,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
     // na: batch tester progress banner (visible while ProxyBatchTester has an active session)
     private int batchProgressRow = -1;
+    // na: how many proxies the batch tester pings at once
+    private int proxyTestConcurrencyRow = -1;
+    private int proxyTestConcurrencyInfoRow = -1;
 
     private int rowCount;
     @Keep
@@ -549,7 +552,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
         listView.setAdapter(listAdapter);
         listView.setOnItemClickListener((view, position) -> {
-            if (position == useProxyRow) {
+            // A click dispatched after the batch banner was removed carries a stale view/position pair
+            // (e.g. tapping Cancel rebinds row 0 to Use Proxy) — only act when the view really is that row.
+            if (position == useProxyRow && view instanceof TextCheckCell) {
                 if (SharedConfig.currentProxy == null) {
                     if (!proxyList.isEmpty()) {
                         SharedConfig.currentProxy = proxyList.get(0);
@@ -588,7 +593,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         cell.updateStatus();
                     }
                 }
-            } else if (position == rotationRow) {
+            } else if (position == rotationRow && view instanceof TextCheckCell) {
                 SharedConfig.proxyRotationEnabled = !SharedConfig.proxyRotationEnabled;
                 TextCheckCell textCheckCell = (TextCheckCell) view;
                 textCheckCell.setChecked(SharedConfig.proxyRotationEnabled);
@@ -748,6 +753,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         rowCount = 0;
         batchProgressRow = ProxyBatchTester.isRunning() ? rowCount++ : -1;
         useProxyRow = rowCount++;
+        proxyTestConcurrencyInfoRow = rowCount++;
+        proxyTestConcurrencyRow = rowCount++;
         if (useProxySettings && SharedConfig.currentProxy != null && SharedConfig.proxyList.size() > 1 && IS_PROXY_ROTATION_AVAILABLE) {
             rotationRow = rowCount++;
             if (SharedConfig.proxyRotationEnabled) {
@@ -1178,6 +1185,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
                     if (position == rotationTimeoutInfoRow) {
                         cell.setText(getString(R.string.ProxyRotationTimeoutInfo));
+                    } else if (position == proxyTestConcurrencyInfoRow) {
+                        cell.setText(getString(R.string.ProxyTestConcurrencyInfo));
                     }
                     break;
                 }
@@ -1204,6 +1213,23 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                             ProxyRotationController.settingsChanged();
                         });
                         chooseView.setOptions(SharedConfig.proxyRotationTimeout, values);
+                    } else if (position == proxyTestConcurrencyRow) {
+                        SlideChooseView chooseView = (SlideChooseView) holder.itemView;
+                        int[] options = ProxyBatchTester.CONCURRENCY_OPTIONS;
+                        String[] values = new String[options.length];
+                        int selected = options.length - 1;
+                        for (int i = 0; i < options.length; i++) {
+                            values[i] = LocaleController.formatString(R.string.ProxyTestConcurrencyOption, options[i]);
+                            if (options[i] == SharedConfig.proxyTestConcurrency) {
+                                selected = i;
+                            }
+                        }
+                        final int finalSelected = selected;
+                        chooseView.setCallback(i -> {
+                            SharedConfig.proxyTestConcurrency = ProxyBatchTester.CONCURRENCY_OPTIONS[i];
+                            SharedConfig.saveConfig();
+                        });
+                        chooseView.setOptions(finalSelected, values);
                     }
                     break;
                 }
@@ -1316,6 +1342,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 return -11;
             } else if (position == batchProgressRow) {
                 return -21;
+            } else if (position == proxyTestConcurrencyRow) {
+                return -23;
+            } else if (position == proxyTestConcurrencyInfoRow) {
+                return -24;
             } else if (position >= proxyStartRow && position < proxyEndRow) {
                 return proxyList.get(position - proxyStartRow).hashCode();
             } else {
@@ -1335,7 +1365,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 return VIEW_TYPE_TEXT_CHECK;
             } else if (position == connectionsHeaderRow) {
                 return VIEW_TYPE_HEADER;
-            } else if (position == rotationTimeoutRow) {
+            } else if (position == rotationTimeoutRow || position == proxyTestConcurrencyRow) {
                 return VIEW_TYPE_SLIDE_CHOOSER;
             } else if (position >= proxyStartRow && position < proxyEndRow) {
                 return VIEW_TYPE_PROXY_DETAIL;
