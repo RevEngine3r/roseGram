@@ -31,6 +31,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.Keep;
@@ -80,6 +82,7 @@ import java.util.Collections;
 import java.util.List;
 
 import tw.nekomimi.nekogram.utils.AlertUtil;
+import tw.nekomimi.nekogram.utils.ProxyBatchTester;
 import tw.nekomimi.nekogram.utils.ProxyUtil;
 
 public class ProxyListActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -99,6 +102,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private final ArrayList<SharedConfig.ProxyInfo> cleanupPending = new ArrayList<>();
 
     private boolean useProxySettings;
+
+    // na: batch tester progress banner (visible while ProxyBatchTester has an active session)
+    private int batchProgressRow = -1;
 
     private int rowCount;
     @Keep
@@ -406,6 +412,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.proxyChangedByRotation);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.proxySettingsChanged);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.proxyCheckDone);
+        NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.proxyBatchProgress);
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.didUpdateConnectionState);
 
         final SharedPreferences preferences = MessagesController.getGlobalMainSettings();
@@ -422,6 +429,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.proxyChangedByRotation);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.proxySettingsChanged);
         NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.proxyCheckDone);
+        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.proxyBatchProgress);
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.didUpdateConnectionState);
     }
 
@@ -738,6 +746,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
     private void updateRows(boolean notify) {
         rowCount = 0;
+        batchProgressRow = ProxyBatchTester.isRunning() ? rowCount++ : -1;
         useProxyRow = rowCount++;
         if (useProxySettings && SharedConfig.currentProxy != null && SharedConfig.proxyList.size() > 1 && IS_PROXY_ROTATION_AVAILABLE) {
             rotationRow = rowCount++;
@@ -953,7 +962,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
     @Override
     public void didReceivedNotification(int id, int account, Object... args) {
-        if (id == NotificationCenter.proxyChangedByRotation) {
+        if (id == NotificationCenter.proxyBatchProgress) {
+            updateRows(true);
+        } else if (id == NotificationCenter.proxyChangedByRotation) {
             listView.forAllChild(view -> {
                 RecyclerView.ViewHolder holder = listView.getChildViewHolder(view);
                 if (holder.itemView instanceof TextDetailProxyCell) {
@@ -1024,6 +1035,44 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         }
     }
 
+    private class BatchProgressCell extends LinearLayout {
+        private final TextView textView;
+        private final ProgressBar progressBar;
+
+        BatchProgressCell(Context context) {
+            super(context);
+            setOrientation(VERTICAL);
+            setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(11), AndroidUtilities.dp(6), AndroidUtilities.dp(11));
+            LinearLayout row = new LinearLayout(context);
+            row.setOrientation(HORIZONTAL);
+            textView = new TextView(context);
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+            ThemeBind.textColor(textView, Theme.key_windowBackgroundWhiteBlackText);
+            row.addView(textView, LayoutHelper.createLinear(0, LayoutHelper.WRAP_CONTENT, 1f, 0, 0, 8, 0));
+            TextView cancelView = new TextView(context);
+            cancelView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
+            cancelView.setText(getString(R.string.Cancel));
+            ThemeBind.textColor(cancelView, Theme.key_text_RedRegular);
+            cancelView.setPadding(AndroidUtilities.dp(8), 0, AndroidUtilities.dp(8), 0);
+            cancelView.setOnClickListener(v -> ProxyBatchTester.cancelCurrent());
+            row.addView(cancelView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
+            addView(row, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+            progressBar = new ProgressBar(context, null, android.R.attr.progressBarStyleHorizontal);
+            progressBar.setMax(100);
+            addView(progressBar, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 7, 10, 0));
+        }
+
+        void setProgress(CharSequence text, int percent) {
+            textView.setText(text);
+            if (percent < 0) {
+                progressBar.setIndeterminate(true);
+            } else {
+                progressBar.setIndeterminate(false);
+                progressBar.setProgress(percent);
+            }
+        }
+    }
+
     private class ListAdapter extends RecyclerListView.SelectionAdapter {
         private final static int VIEW_TYPE_SHADOW = 0,
                 VIEW_TYPE_TEXT_SETTING = 1,
@@ -1031,7 +1080,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 VIEW_TYPE_TEXT_CHECK = 3,
                 VIEW_TYPE_INFO = 4,
                 VIEW_TYPE_PROXY_DETAIL = 5,
-                VIEW_TYPE_SLIDE_CHOOSER = 6;
+                VIEW_TYPE_SLIDE_CHOOSER = 6,
+                VIEW_TYPE_BATCH_PROGRESS = 7;
 
         public static final int PAYLOAD_CHECKED_CHANGED = 0;
         public static final int PAYLOAD_SELECTION_CHANGED = 1;
@@ -1089,6 +1139,12 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
             switch (holder.getItemViewType()) {
                 case VIEW_TYPE_SHADOW: {
+                    break;
+                }
+                case VIEW_TYPE_BATCH_PROGRESS: {
+                    BatchProgressCell cell = (BatchProgressCell) holder.itemView;
+                    CharSequence text = ProxyBatchTester.currentProgressText();
+                    cell.setProgress(text != null ? text : "", ProxyBatchTester.currentProgressPercent());
                     break;
                 }
                 case VIEW_TYPE_TEXT_SETTING: {
@@ -1204,6 +1260,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 case VIEW_TYPE_SHADOW:
                     view = new ShadowSectionCell(mContext);
                     break;
+                case VIEW_TYPE_BATCH_PROGRESS:
+                    view = new BatchProgressCell(mContext);
+                    ThemeBind.backgroundColor(view, Theme.key_windowBackgroundWhite);
+                    break;
                 case VIEW_TYPE_TEXT_SETTING:
                     view = new TextSettingsCell(mContext);
                     ThemeBind.backgroundColor(view, Theme.key_windowBackgroundWhite);
@@ -1254,6 +1314,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 return -10;
             } else if (position == rotationTimeoutInfoRow) {
                 return -11;
+            } else if (position == batchProgressRow) {
+                return -21;
             } else if (position >= proxyStartRow && position < proxyEndRow) {
                 return proxyList.get(position - proxyStartRow).hashCode();
             } else {
@@ -1263,7 +1325,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
         @Override
         public int getItemViewType(int position) {
-            if (position == useProxyShadowRow || position == proxyShadowRow) {
+            if (position == batchProgressRow) {
+                return VIEW_TYPE_BATCH_PROGRESS;
+            } else if (position == useProxyShadowRow || position == proxyShadowRow) {
                 return VIEW_TYPE_SHADOW;
             } else if (position == proxyAddRow || position == deleteAllRow) {
                 return VIEW_TYPE_TEXT_SETTING;

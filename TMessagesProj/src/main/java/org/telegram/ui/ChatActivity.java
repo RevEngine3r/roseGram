@@ -46895,8 +46895,15 @@ public class ChatActivity extends BaseFragment implements
     private final static String[] nkProxySearchQueries = {"proxy", "socks"};
 
     private static final class NkProxyImportState {
+        final int account;
+        final TLRPC.InputPeer inputPeer;
         final AtomicInteger pending = new AtomicInteger();
         boolean fetchDone;
+
+        NkProxyImportState(int account, TLRPC.InputPeer inputPeer) {
+            this.account = account;
+            this.inputPeer = inputPeer;
+        }
 
         void maybeFinish(ProxyBatchTester.Session session) {
             if (fetchDone && pending.get() == 0) {
@@ -46905,22 +46912,21 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private void nkSearchChatProxies(String query, int offsetId, int page, ProxyBatchTester.Session session, NkProxyImportState state) {
+    private static void nkSearchChatProxies(String query, int offsetId, int page, ProxyBatchTester.Session session, NkProxyImportState state) {
         if (!session.isActive()) {
             return;
         }
-        TLRPC.InputPeer inputPeer = getMessagesController().getInputPeer(dialog_id);
-        if (inputPeer == null || page >= 10) {
+        if (state.inputPeer == null || page >= 10) {
             nkNextProxySearchQuery(query, session, state);
             return;
         }
         TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
-        req.peer = inputPeer;
+        req.peer = state.inputPeer;
         req.q = query;
         req.filter = new TLRPC.TL_inputMessagesFilterEmpty();
         req.limit = 100;
         req.offset_id = offsetId;
-        getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+        ConnectionsManager.getInstance(state.account).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
             if (!session.isActive()) {
                 return;
             }
@@ -46972,7 +46978,7 @@ public class ChatActivity extends BaseFragment implements
         }));
     }
 
-    private void nkProxyContinuePage(String query, int lowestId, int pageCount, int reqLimit, int page, ProxyBatchTester.Session session, NkProxyImportState state) {
+    private static void nkProxyContinuePage(String query, int lowestId, int pageCount, int reqLimit, int page, ProxyBatchTester.Session session, NkProxyImportState state) {
         if (!session.isActive() || session.limitReached()) {
             return;
         }
@@ -46983,7 +46989,7 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private void nkNextProxySearchQuery(String query, ProxyBatchTester.Session session, NkProxyImportState state) {
+    private static void nkNextProxySearchQuery(String query, ProxyBatchTester.Session session, NkProxyImportState state) {
         int next = -1;
         for (int a = 0; a < nkProxySearchQueries.length; a++) {
             if (nkProxySearchQueries[a].equals(query)) {
@@ -47004,9 +47010,9 @@ public class ChatActivity extends BaseFragment implements
         // from ActionBar & Header ( without text_* )
         // should hide shit action bar after done
         if (id == nkheaderbtn_test_chat_proxies) {
-            ProxyBatchTester.showLoading();
+            TLRPC.InputPeer inputPeer = getMessagesController().getInputPeer(dialog_id);
             ProxyBatchTester.Session session = ProxyBatchTester.startStream(currentAccount, NaConfig.INSTANCE.getProxyImportLimit().Int());
-            nkSearchChatProxies(nkProxySearchQueries[0], 0, 0, session, new NkProxyImportState());
+            nkSearchChatProxies(nkProxySearchQueries[0], 0, 0, session, new NkProxyImportState(currentAccount, inputPeer));
         } else if (id == nkbtn_forward_noquote) {
             noForwardQuote = id == nkbtn_forward_noquote;
             if (messagePreviewParams != null) {

@@ -1,5 +1,6 @@
 package tw.nekomimi.nekogram.utils
 
+import android.view.ViewGroup
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.ui.Components.Bulletin
 import org.telegram.ui.Components.BulletinFactory
@@ -38,9 +39,7 @@ object BottomProgress {
             if (finished) return@runOnUIThread
             bar.textView.text = text
             bar.setProgress(progress)
-            if (bar.parent == null) {
-                attachCurrent()
-            }
+            reattachIfGone(bar)
         }
     }
 
@@ -52,9 +51,7 @@ object BottomProgress {
             val bar = layout ?: return@runOnUIThread
             bar.textView.text = text
             bar.setProgress(1f)
-            if (bar.parent == null) {
-                attachCurrent()
-            }
+            reattachIfGone(bar)
             ApplicationLoader.applicationHandler.postDelayed({
                 if (layout === bar) {
                     dismiss()
@@ -96,8 +93,23 @@ object BottomProgress {
         return bar
     }
 
+    private fun reattachIfGone(bar: Bulletin.ProgressLayout) {
+        // Leaving the owning fragment detaches its view tree from the window, but the bar keeps the
+        // dead ParentLayout as parent, so a parent==null check alone never re-attaches the card.
+        if (bar.isAttachedToWindow) return
+        val b = bulletin
+        if (b != null) {
+            bulletin = null
+            runCatching { b.hide(false, 0) }
+        }
+        attachCurrent()
+    }
+
     private fun attachCurrent() {
         val bar = layout ?: return
+        // Bulletin.hide() removes only the ParentLayout wrapper from the container; the bar stays a child
+        // of it, so BulletinFactory.of(...).create(bar) would throw "child already has a parent".
+        (bar.parent as? ViewGroup)?.removeView(bar)
         // A BulletinWindow made from the application context is a Dialog with no window token:
         // show() throws BadTokenException on the UI thread and the crash handler leaves a frozen zombie.
         val fragment = LaunchActivity.getSafeLastFragment() ?: return

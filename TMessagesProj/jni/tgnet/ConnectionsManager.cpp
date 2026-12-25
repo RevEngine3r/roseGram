@@ -300,6 +300,10 @@ void ConnectionsManager::select() {
                 }
             }
         }
+        if (!dontSleep && (!proxyActiveChecks.empty() || !proxyCheckQueue.empty())) {
+            // pending proxy pings must keep being answered while the app is in background
+            dontSleep = true;
+        }
         if (!dontSleep) {
             if (!networkPaused) {
                 if (LOGS_ENABLED) DEBUG_D("pausing network and timers by sleep time = %d", nextSleepTimeout);

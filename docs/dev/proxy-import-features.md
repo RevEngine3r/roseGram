@@ -100,3 +100,29 @@
   - `ChatActivity.nkSearchChatProxies` 响应处理:有文本的页,在解析线程 finally 的 UI 任务里先 `session.onSettled(→ nkProxyContinuePage)` 再 `state.maybeFinish`;`nkProxyContinuePage` 统一做 活跃/limit 检查后决定翻页或换查询词(`"proxy"`→`"socks"`)。无文本页直接继续。`UIUtil.runOnUIThread` 与 `AndroidUtilities.runOnUIThread` 同为 main handler FIFO,append 先于注册执行,无竞态。
   - 效果:每页最多几十个候选,测完(含 30s 超时判失败)才请求下一页;任一时刻测到第 10 个可用即 `finish()` 入库并停止翻页,不再出现"先收几百个再排队测"。
 - 验证:重编译安装后频道导入复测,观察进度条候选总数应接近"已测数"而非整频道匹配数。
+
+## 2026-12-25 离开聊天/切后台不再中断测试
+
+- 反馈:进度卡显示测试中,退出该聊天去做别的事后测试"中断"。
+- 根因(三层):
+  1. **UI 假死**:`BottomProgress` 仅在 `bar.parent == null` 时重挂卡片;而 Bulletin 的 `hide()` 只把 `parentLayout` 从 fragment 容器移除,bar 的 parent 仍是那个死掉的 `ParentLayout`,条件永不成立 → 离开聊天后卡片永久消失,完成结果也落在不可见视图上,看起来像测试被中止(实际测试仍在跑)。
+  2. **后台真停**:`jni/tgnet/ConnectionsManager.cpp` `select()` 在 app 暂停 `CONNECTION_BACKGROUND_KEEP_TIME`(10s)后进入 networkPaused 并挂起连接,只有 salt/上传/下载请求能豁免;代理测速的 TL_ping 不在豁免之列 → 后台里在途检查收不到 socket 事件,全靠 Java 30s 看门狗判失败,结果失真。
+  3. **翻页驱动挂在 ChatActivity 实例**:`nkSearchChatProxies` 系列是实例方法,靠"销毁后 Java 对象字段仍可用"续命,泄漏一个死 Activity 且脆弱。
+- 修复:
+  - `BottomProgress.reattachIfGone(bar)`:以 `bar.isAttachedToWindow` 判定卡片是否还挂在活动窗口;掉线则非动画 `hide(false,0)` 清掉旧 bulletin 并重挂到 `getSafeLastFragment()`。`update()`/`finish()` 均调用 → 进度卡跟着用户切屏走,结果文本也补挂显示。
+  - `ConnectionsManager.cpp` `select()`:sleep 判定新增豁免——`proxyActiveChecks` 或 `proxyCheckQueue` 非空时 `dontSleep = true`(与上传/下载同款 `lastPauseTime = now` 续期),测速期间网络线程在后台照常收发;4 槽测完自动放行休眠。
+  - `ChatActivity`:输入 peer 在点击时一次性捕获,`NkProxyImportState(account, inputPeer)` + 三个 `nk*` 方法改 `static`,全部走 `ConnectionsManager.getInstance(state.account)`;销毁中的 ChatActivity 不再被回调链引用。
+  - `ProxyBatchTester`:会话存活期间启动 `KeepAliveJob`(JobIntentService,自限 60s)并以 45s 周期续期,进程保持 service 优先级,规避 Android 12+ cached-process 冻结;`current` 置空(完成/取消)即 `finishJob()` 停止续期。注意:用户手动划掉App(进程被杀)仍无法续跑,超出本改动范围。
+- 验证:编译 + 真机/模拟器复测「导入聊天中的代理」→ 立即切到其他聊天/后台 → 进度卡应在新界面重新出现并持续刷新,回来后代理列表已按 ping 排序入库。
+
+## 2026-12-25 进度卡全面改为「通知 + 代理页内进度」,发现即可用立即入库
+
+- 反馈:重挂修复后进度卡仍让模拟器整应用无响应。取证(logcat 22:10:01.573):`BottomProgress.attachCurrent(BottomProgress.kt:112)` 抛 FATAL `IllegalStateException: The specified child already has a parent`——`Bulletin.hide(false,0)` 只把 `ParentLayout` 从容器移除,bar 仍挂在其下,重挂时 `ParentLayout` 构造里 `addView(bar)` 直接崩;catch-crashes 吞掉后 main 线程退出 → 僵尸冻结(ANR dump 101 个线程、无 "main")。
+- 用户新设计(明确指令):测速期间用**系统通知**显示进行中+进度,并应用内**代理设置页**显示进度;**彻底移除底部进度卡(toast 卡)**,两者足够。
+- 实现:
+  - `NotificationCenter` 新增全局动作 `proxyBatchProgress`。
+  - `ProxyBatchTester.kt` 重写 UI 侧:删除全部 `BottomProgress` 调用;`startStream` 起即挂 `NOTIFY_TAG/NOTIFY_ID` 的 ongoing 低优先级通知(标题=ProxySettings,正文=`ProxyTestProgress` 三元组,进度:候选集未定或翻页间歇→indeterminate,否则 tested/candidates;点击→`LaunchActivity` + `tg://settings/data/proxy/use-proxy` 深链;右侧 Cancel 动作 → 显式包名隐式广播 `CANCEL_PROXY_BATCH_TEST` → 动态注册(exported 不需要、RECEIVER_NOT_EXPORTED)的 BroadcastReceiver → `cancelCurrent()`,无需改 manifest)。会话结束 `removeNotification()` 并另发一条可自动清除的结果通知(导入 N 个/未发现/无可用)。`endAndBroadcast` 里非 owner(被新会话顶替)直接返回,不碰新会话的通知与 keep-alive。
+  - **发现即入库**:`deliver` 每测到一个可用代理立刻 `SharedConfig.addProxy`(带上 available/ping/availableCheckTime 免得代理页再重复 ping)并广播 `proxySettingsChanged`;取消、划掉、崩溃都不丢已测结果;`finish` 不再批量入库,结果文案用 `imported` 计数。`startStream` 前 `SharedConfig.loadProxyList()` 保证查重基线新鲜。
+  - `ProxyListActivity`:新增行 `batchProgressRow`(会话存活时为第 0 行,`VIEW_TYPE_BATCH_PROGRESS`/`BatchProgressCell`:进度文本+红色 Cancel+水平进度条),观察 `proxyBatchProgress` → `updateRows(true)`;`onFragmentDestroy` 注销。
+  - `ChatActivity`:频道导入入口删掉 `ProxyBatchTester.showLoading()`;`BottomProgress` 保留给订阅更新(`ProxyUtil.updateSubscriptions`)并在 `attachCurrent()` 重挂前先 `(bar.parent as? ViewGroup)?.removeView(bar)`,修掉上述崩溃根因。
+- 验证:重编译安装后复测:频道导入→退出聊天→下拉通知栏应见进行中通知且计数增长;进「设置→数据→代理」顶部横幅同步进度;通知 Cancel/横幅 Cancel 后已入库代理仍在列表;测满 limit 自动停并发结果通知。
