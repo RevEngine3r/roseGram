@@ -384,6 +384,7 @@ import java.util.Stack;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -46893,10 +46894,24 @@ public class ChatActivity extends BaseFragment implements
 
     private final static String[] nkProxySearchQueries = {"proxy", "socks"};
 
-    private void nkSearchChatProxies(String query, int offsetId, int page, ArrayList<String> texts) {
+    private static final class NkProxyImportState {
+        final AtomicInteger pending = new AtomicInteger();
+        boolean fetchDone;
+
+        void maybeFinish(ProxyBatchTester.Session session) {
+            if (fetchDone && pending.get() == 0) {
+                session.finishAppending();
+            }
+        }
+    }
+
+    private void nkSearchChatProxies(String query, int offsetId, int page, ProxyBatchTester.Session session, NkProxyImportState state) {
+        if (!session.isActive()) {
+            return;
+        }
         TLRPC.InputPeer inputPeer = getMessagesController().getInputPeer(dialog_id);
         if (inputPeer == null || page >= 10) {
-            nkNextProxySearchQuery(query, texts);
+            nkNextProxySearchQuery(query, session, state);
             return;
         }
         TLRPC.TL_messages_search req = new TLRPC.TL_messages_search();
@@ -46906,12 +46921,16 @@ public class ChatActivity extends BaseFragment implements
         req.limit = 100;
         req.offset_id = offsetId;
         getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            if (!session.isActive()) {
+                return;
+            }
             if (error != null || !(response instanceof TLRPC.messages_Messages)) {
-                nkNextProxySearchQuery(query, texts);
+                nkNextProxySearchQuery(query, session, state);
                 return;
             }
             TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
             int lowest = 0;
+            ArrayList<String> pageTexts = new ArrayList<>();
             for (int a = 0; a < res.messages.size(); a++) {
                 TLRPC.Message m = res.messages.get(a);
                 if (m == null) {
@@ -46921,21 +46940,40 @@ public class ChatActivity extends BaseFragment implements
                     lowest = m.id;
                 }
                 if (!TextUtils.isEmpty(m.message)) {
-                    texts.add(m.message);
+                    pageTexts.add(m.message);
                 }
                 if (m.media != null && !TextUtils.isEmpty(m.media.captionLegacy)) {
-                    texts.add(m.media.captionLegacy);
+                    pageTexts.add(m.media.captionLegacy);
                 }
             }
+            if (!pageTexts.isEmpty()) {
+                state.pending.incrementAndGet();
+                new Thread(() -> {
+                    try {
+                        StringBuilder joined = new StringBuilder();
+                        for (String t : pageTexts) {
+                            joined.append(t).append('\n');
+                        }
+                        List<String> links = new ArrayList<>(ProxyUtil.extractProxyLinks(joined.toString()));
+                        session.append(ProxyUtil.parseProxyLinks(links));
+                    } finally {
+                        state.pending.decrementAndGet();
+                        AndroidUtilities.runOnUIThread(() -> state.maybeFinish(session));
+                    }
+                }).start();
+            }
+            if (!session.isActive() || session.limitReached()) {
+                return;
+            }
             if (res.messages.size() >= req.limit && lowest > 0) {
-                nkSearchChatProxies(query, lowest, page + 1, texts);
+                nkSearchChatProxies(query, lowest, page + 1, session, state);
             } else {
-                nkNextProxySearchQuery(query, texts);
+                nkNextProxySearchQuery(query, session, state);
             }
         }));
     }
 
-    private void nkNextProxySearchQuery(String query, ArrayList<String> texts) {
+    private void nkNextProxySearchQuery(String query, ProxyBatchTester.Session session, NkProxyImportState state) {
         int next = -1;
         for (int a = 0; a < nkProxySearchQueries.length; a++) {
             if (nkProxySearchQueries[a].equals(query)) {
@@ -46944,17 +46982,11 @@ public class ChatActivity extends BaseFragment implements
             }
         }
         if (next >= 0 && next < nkProxySearchQueries.length) {
-            nkSearchChatProxies(nkProxySearchQueries[next], 0, 0, texts);
+            nkSearchChatProxies(nkProxySearchQueries[next], 0, 0, session, state);
             return;
         }
-        StringBuilder joined = new StringBuilder();
-        for (String t : texts) {
-            joined.append(t).append('\n');
-        }
-        List<String> links = new ArrayList<>(ProxyUtil.extractProxyLinks(joined.toString()));
-        List<SharedConfig.ProxyInfo> candidates = ProxyUtil.parseProxyLinks(links);
-        Collections.reverse(candidates);
-        ProxyBatchTester.testAndAdd(currentAccount, candidates, NaConfig.INSTANCE.getProxyImportLimit().Int());
+        state.fetchDone = true;
+        state.maybeFinish(session);
     }
 
     private void nkbtn_onclick_actionbar(int id) {
@@ -46963,7 +46995,8 @@ public class ChatActivity extends BaseFragment implements
         // should hide shit action bar after done
         if (id == nkheaderbtn_test_chat_proxies) {
             ProxyBatchTester.showLoading();
-            nkSearchChatProxies(nkProxySearchQueries[0], 0, 0, new ArrayList<>());
+            ProxyBatchTester.Session session = ProxyBatchTester.startStream(currentAccount, NaConfig.INSTANCE.getProxyImportLimit().Int());
+            nkSearchChatProxies(nkProxySearchQueries[0], 0, 0, session, new NkProxyImportState());
         } else if (id == nkbtn_forward_noquote) {
             noForwardQuote = id == nkbtn_forward_noquote;
             if (messagePreviewParams != null) {

@@ -33,13 +33,13 @@
 ### 5. 导入整个频道/群组的代理
 
 - 入口：聊天右上「⋮」→ 「导入聊天中的代理」（`nkheaderbtn_test_chat_proxies = 2039`，与导出记录同级，仅普通群组/频道显示）。
-- 机制：`nkSearchChatProxies()` 用 `messages.search`（`q = "proxy"` → `"socks"` 两轮，每页 100，offset_id 向旧翻页，最多 10 页/查询），收集 `m.message` 与 `m.media.captionLegacy`，拼接后统一正则提取。搜索期间复用进度对话框，完成后无缝进入批量测试。
+- 机制（2026-12-25 起为流式，见文末）：`nkSearchChatProxies()` 用 `messages.search`（`q = "proxy"` → `"socks"` 两轮，每页 100，offset_id 向旧翻页，最多 10 页/查询），**每页**文本在后台线程正则提取 + `ProxyInfo.fromUrl` 解析后立刻 `session.append()` 进入批量测试；测试与翻页并行，达到上限即停止翻页。
 
 ### 批量测试器（`ProxyBatchTester.testAndAdd`）
 
-- 并发上限 4，逐个 `ConnectionsManager.checkProxy`，进度对话框显示「已测试 x / 总数，可用 y」，可取消（取消则不写入）。
+- 并发上限 4，逐个 `ConnectionsManager.checkProxy`，进度条显示「已测试 x / 总数，可用 y」，可取消（取消则不写入）。
 - 达到「可用数量」上限即提前停止调度；结果按 ping 升序 `SharedConfig.addProxy`（内部按 settings 去重），广播 `proxySettingsChanged`。
-- 支持传入外部对话框（功能 5 复用搜索对话框）。
+- 支持流式追加候选（`startStream` + `Session.append/finishAppending`，功能 5 逐页喂入，见文末流式化一节）。
 - 上限设置：`NaConfig.proxyImportLimit`（键 `ProxyImportLimit`，int，默认 10），UI 在 设置 ▸ Neko 实验页（`ConfigCellTextInput` 数字输入，`ProxyImportLimitTitle/About`）。
 
 ## 涉及文件
@@ -66,5 +66,18 @@
 - `ProxyBatchTester.kt` 增加 30s Java 看门狗(仅非 WEB 类型;WEB 走单实例 WebView 桥,排队等待不是代理故障,不误判),保证流程永不假死。
 - 2026-12-25 补:测试全面改为**非阻塞底部进度条**(`BottomProgress.kt`,基于 `Bulletin.ProgressLayout` + `BulletinWindow`,Telegram 风格):不再弹模态对话框,进度实时刷新(已测/总数/可用),带 **取消** 按钮,完成/失败后短暂显示结果自动消失;频道搜索阶段先显示 "Loading" 条(60s 兜底自动收起)。测试在应用切后台后仍继续(状态在独立 Session,不依赖 Activity)。
 - `ProxyUtil.updateSubscriptions` 订阅更新同样改用 `BottomProgress`,不再弹对话框。
-- 频道导入候选顺序反转为**从后往前**测试(`Collections.reverse`),最新发布的代理优先。
+- ~~频道导入候选顺序反转为**从后往前**测试(`Collections.reverse`)~~ → 流式改造后搜索天然由新到旧翻页,最新代理最先入队,无需反转。
 - `WebProxyConnectionTester.NATIVE_CHECK_TIMEOUT` 20s → 12s(对齐新的 10s native 检查期限)。
+
+## 2026-12-25 频道导入流式化(修复整页收集导致的卡死)
+
+- 现象:大频道点「导入聊天中的代理」后整个应用冻结,只能杀进程。
+- 根因:旧实现先攒完全部 20 页搜索结果,**在 UI 线程上**一次性做 拼接 + 正则提取 + 每条链接 `Uri.parse`/`getQueryParameter`×6/IDN 解析;代理刷屏频道一页就能命中上千条链接,解析量随消息数线性膨胀,主线程被长时间占死。
+- 新流程(`ChatActivity.nkSearchChatProxies`):
+  - 每页回调仅做轻量字符串收集;拼接、正则、解析放进 `new Thread` 后台执行(与 `ProxyUtil.fetchText` 同款,本 fork 无 `runOnBackgroundThread` 助手)。
+  - 解析结果立即 `ProxyBatchTester.Session.append()` —— 测速从第一页就开始,与后续翻页**并行**;跨批次按 `ProxySettings` equals/hashCode 去重。
+  - `NkProxyImportState`(AtomicInteger pending + fetchDone)保证最后一页的后台解析落地后才 `finishAppending()`,避免"输入完成"早于候选到达导致误报无代理。
+  - 每个翻页节点检查 `session.isActive()` / `limitReached()`:达到上限或用户点取消后,后续搜索请求直接停掉;Session 完成判定改为「无运行中检查 && 候选耗尽 && 输入已结束」。
+- `ProxyBatchTester` API:`startStream(account, limit)` 返回公开 `Session`(`append/finishAppending/isActive/limitReached/cancel`);一次性入口 `testAndAdd` 内部同一实现(append + finishAppending)。进度条只在出现真实候选后显示(带取消),纯 Loading 场景完成时回落为 toast。
+- `showLoading` 兜底 60s → 180s(两轮 search 在慢网下可超过 60s)。
+- 编译验证:`:TMessagesProj:compileDebugJavaWithJavac` BUILD SUCCESSFUL(2026-12-25);真机大频道场景待复测。

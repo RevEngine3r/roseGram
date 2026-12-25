@@ -14,7 +14,7 @@ object ProxyBatchTester {
 
     private const val CONCURRENCY = 4
     private const val CHECK_WATCHDOG_MS = 30_000L
-    private const val LOADING_BAR_MS = 60_000L
+    private const val LOADING_BAR_MS = 180_000L
 
     private var current: Session? = null
 
@@ -24,23 +24,20 @@ object ProxyBatchTester {
     }
 
     @JvmStatic
+    fun startStream(account: Int, limitIn: Int): Session {
+        val limit = if (limitIn <= 0) 10 else limitIn
+        current?.cancel()
+        val session = Session(account, limit)
+        current = session
+        return session
+    }
+
+    @JvmStatic
     @JvmOverloads
     fun testAndAdd(account: Int, candidatesIn: List<SharedConfig.ProxyInfo>, limitIn: Int = 0) {
-        val seen = HashSet<SharedConfig.ProxyInfo>()
-        val candidates = ArrayList<SharedConfig.ProxyInfo>()
-        for (info in candidatesIn) {
-            if (seen.add(info)) candidates.add(info)
-        }
-        val limit = if (limitIn <= 0) 10 else limitIn
-        if (candidates.isEmpty()) {
-            BottomProgress.dismiss()
-            AlertUtil.showToast(LocaleController.getString(R.string.NoProxiesFound))
-            return
-        }
-        current?.cancel()
-        val session = Session(account, candidates, limit)
-        current = session
-        session.start()
+        val session = startStream(account, limitIn)
+        session.append(candidatesIn)
+        session.finishAppending()
     }
 
     private fun containsKnown(settings: ProxySettings): Boolean {
@@ -50,35 +47,78 @@ object ProxyBatchTester {
         return false
     }
 
-    private class Session(
-        val account: Int,
-        val candidates: List<SharedConfig.ProxyInfo>,
-        val limit: Int,
+    class Session internal constructor(
+        private val account: Int,
+        private val limit: Int,
     ) {
+        private val candidates = ArrayList<SharedConfig.ProxyInfo>()
+        private val seen = HashSet<ProxySettings>()
         private var next = 0
         private var running = 0
         private var tested = 0
         @Volatile private var cancelled = false
         @Volatile private var completed = false
+        private var inputDone = false
+        private var barShown = false
         private val working = Collections.synchronizedList(ArrayList<Pair<SharedConfig.ProxyInfo, Long>>())
 
+        fun isActive(): Boolean = !cancelled && !completed
+
+        fun limitReached(): Boolean = working.size >= limit
+
         fun cancel() {
+            if (cancelled || completed) return
             cancelled = true
+            completed = true
             if (current === this) current = null
             BottomProgress.dismiss()
         }
 
-        fun start() {
+        fun append(infos: List<SharedConfig.ProxyInfo>) {
+            if (infos.isEmpty()) return
             UIUtil.runOnUIThread {
-                BottomProgress.show(progressText(), LocaleController.getString(R.string.Cancel)) {
-                    cancel()
+                if (!isActive()) return@runOnUIThread
+                var added = false
+                for (info in infos) {
+                    val settings = info.settings ?: continue
+                    if (!settings.isValid) continue
+                    if (seen.add(settings)) {
+                        candidates.add(info)
+                        added = true
+                    }
+                }
+                if (!added) return@runOnUIThread
+                if (!barShown) {
+                    barShown = true
+                    BottomProgress.show(progressText(), LocaleController.getString(R.string.Cancel)) {
+                        cancel()
+                    }
+                } else {
+                    BottomProgress.update(progressText(), progressFraction())
                 }
                 schedule()
             }
         }
 
+        fun finishAppending() {
+            UIUtil.runOnUIThread {
+                if (!isActive()) return@runOnUIThread
+                inputDone = true
+                tryFinish()
+            }
+        }
+
         private fun progressText(): String =
             LocaleController.formatString(R.string.ProxyTestProgress, tested, candidates.size, working.size)
+
+        private fun progressFraction(): Float =
+            if (candidates.isEmpty()) 0f else tested.toFloat() / candidates.size
+
+        private fun tryFinish() {
+            if (running == 0 && next >= candidates.size && inputDone) {
+                finish()
+            }
+        }
 
         private fun finish() {
             if (completed) return
@@ -101,7 +141,9 @@ object ProxyBatchTester {
                 }
                 resultText = LocaleController.getString(R.string.ImportedProxies) + ": " + added
             } else if (!cancelled) {
-                resultText = LocaleController.getString(R.string.NoWorkingProxies)
+                resultText = LocaleController.getString(
+                    if (tested == 0) R.string.NoProxiesFound else R.string.NoWorkingProxies
+                )
             }
             val owner = current === this
             if (owner) current = null
@@ -109,14 +151,19 @@ object ProxyBatchTester {
                 return
             }
             if (resultText != null) {
-                BottomProgress.finish(resultText)
+                if (barShown) {
+                    BottomProgress.finish(resultText)
+                } else {
+                    BottomProgress.dismiss()
+                    AlertUtil.showToast(resultText)
+                }
             } else {
                 BottomProgress.dismiss()
             }
         }
 
         private fun schedule() {
-            if (cancelled || completed) {
+            if (!isActive()) {
                 return
             }
             while (running < CONCURRENCY && next < candidates.size && working.size < limit) {
@@ -136,11 +183,12 @@ object ProxyBatchTester {
                         if (time != -1L) {
                             working.add(Pair(info, time))
                         }
-                        BottomProgress.update(progressText(), tested.toFloat() / candidates.size)
-                        if (running == 0 && (next >= candidates.size || working.size >= limit || cancelled)) {
+                        BottomProgress.update(progressText(), progressFraction())
+                        if (working.size >= limit || cancelled) {
                             finish()
                         } else {
                             schedule()
+                            tryFinish()
                         }
                     }
                 }
@@ -151,9 +199,6 @@ object ProxyBatchTester {
                     AndroidUtilities.runOnUIThread(task, CHECK_WATCHDOG_MS)
                 }
                 ConnectionsManager.getInstance(account).checkProxy(info.settings, RequestTimeDelegate { time -> deliver(time) })
-            }
-            if (running == 0 && (next >= candidates.size || working.size >= limit)) {
-                finish()
             }
         }
     }
