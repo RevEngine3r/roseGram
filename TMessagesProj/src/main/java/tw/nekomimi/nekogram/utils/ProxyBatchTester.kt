@@ -61,6 +61,7 @@ object ProxyBatchTester {
         private var inputDone = false
         private var barShown = false
         private val working = Collections.synchronizedList(ArrayList<Pair<SharedConfig.ProxyInfo, Long>>())
+        private val settleCallbacks = ArrayList<Runnable>()
 
         fun isActive(): Boolean = !cancelled && !completed
 
@@ -72,6 +73,30 @@ object ProxyBatchTester {
             completed = true
             if (current === this) current = null
             BottomProgress.dismiss()
+            fireSettled()
+        }
+
+        // Runs action once every candidate appended so far has been tested (or the session ended),
+        // so the chat pager only requests the next message page after this batch's tests finish.
+        fun onSettled(action: Runnable) {
+            UIUtil.runOnUIThread {
+                if (isSettled()) {
+                    action.run()
+                } else {
+                    settleCallbacks.add(action)
+                }
+            }
+        }
+
+        private fun isSettled(): Boolean = !isActive() || (running == 0 && next >= candidates.size)
+
+        private fun fireSettled() {
+            if (settleCallbacks.isEmpty() || !isSettled()) return
+            val pending = ArrayList(settleCallbacks)
+            settleCallbacks.clear()
+            for (action in pending) {
+                action.run()
+            }
         }
 
         fun append(infos: List<SharedConfig.ProxyInfo>) {
@@ -97,6 +122,7 @@ object ProxyBatchTester {
                     BottomProgress.update(progressText(), progressFraction())
                 }
                 schedule()
+                fireSettled()
             }
         }
 
@@ -148,6 +174,7 @@ object ProxyBatchTester {
             val owner = current === this
             if (owner) current = null
             if (!owner) {
+                fireSettled()
                 return
             }
             if (resultText != null) {
@@ -160,6 +187,7 @@ object ProxyBatchTester {
             } else {
                 BottomProgress.dismiss()
             }
+            fireSettled()
         }
 
         private fun schedule() {
@@ -190,6 +218,7 @@ object ProxyBatchTester {
                             schedule()
                             tryFinish()
                         }
+                        fireSettled()
                     }
                 }
                 // WEB proxies are checked through a serialized local bridge whose queue wait is not a proxy failure.

@@ -1,0 +1,485 @@
+12-25 16:16:40.135 W/senger.ros3gram( 5600): Unexpected CPU variant for x86: x86_64.
+12-25 16:16:40.135 W/senger.ros3gram( 5600): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-25 16:16:42.161 E/AndroidUtilities( 5600): density = 2.625 display size = 1080 2424 420.0x420.0, screen layout: 268435810, statusbar height: 0, navbar height: 0
+12-25 16:16:42.452 W/SentryDeviceInf( 5600): type=1400 audit(0.0:26): avc:  denied  { read } for  name="version" dev="proc" ino=4026532034 scontext=u:r:untrusted_app_34:s0:c232,c256,c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=r.messenger.ros3gram
+12-25 16:16:43.171 W/libc    ( 5600): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-25 16:16:43.176 W/HWUI    ( 5600): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-25 16:16:43.176 W/HWUI    ( 5600): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-25 16:16:43.504 E/LocaleController( 5600): update locale to en
+12-25 16:16:43.529 E/AndroidUtilities( 5600): density = 2.625 display size = 1080 2424 420.0x420.0, screen layout: 268435810, statusbar height: 0, navbar height: 0
+12-25 16:16:43.998 E/libEGL  ( 5600): call to OpenGL ES API with no current context (logged once per thread)
+12-25 16:16:44.605 W/HWUI    ( 5600): Unknown dataspace 0
+12-25 16:16:44.656 E/FirebaseMessaging( 5600): Topic sync or token retrieval failed on hard failure exceptions: FCM Registration failed!. Won't retry the operation.
+12-25 16:16:44.692 W/libc    ( 5600): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-25 16:16:45.159 E/LocaleController( 5600): update locale to en
+12-25 16:16:45.321 W/View    ( 5600): requestLayout() improperly called by android.widget.FrameLayout{aeeb420 VFE...C.. ......ID 901,11-1069,179} during layout: running second layout pass
+12-25 16:16:45.393 W/libc    ( 5600): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+12-25 16:17:08.201 W/senger.ros3gram( 5600): Unsupported class loader: java.lang.Class<org.lsposed.hiddenapibypass.CoreOjClassLoader>
+12-25 16:17:08.229 W/senger.ros3gram( 5600): Unsupported class loader: java.lang.Class<org.lsposed.hiddenapibypass.CoreOjClassLoader>
+12-25 16:17:08.248 E/senger.ros3gram( 5600): hiddenapi: Accessing hidden field Landroid/view/View;->mScrollY:I (runtime_flags=0, domain=platform, api=max-target-p) from Lorg/telegram/ui/Components/EditTextBoldCursor; (domain=app, TargetSdkVersion=36) using reflection: denied
+12-25 16:17:08.249 E/senger.ros3gram( 5600): hiddenapi: Accessing hidden field Landroid/widget/Editor;->mShowCursor:J (runtime_flags=0, domain=platform, api=max-target-p) from Lorg/telegram/ui/Components/EditTextBoldCursor; (domain=app, TargetSdkVersion=36) using reflection: denied
+12-25 16:17:08.865 E/BufferQueueProducer( 5600): [SurfaceTexture-0-5600-0](id:15e000000001,api:1,p:5600,c:5600) cancelBuffer: BufferQueue has been abandoned
+12-25 16:17:18.521 E/senger.ros3gram( 5600): hiddenapi: Accessing hidden field Landroid/widget/PopupWindow;->mOnScrollChangedListener:Landroid/view/ViewTreeObserver$OnScrollChangedListener; (runtime_flags=0, domain=platform, api=max-target-p) from Lorg/telegram/ui/ActionBar/ActionBarPopupWindow; (domain=app, TargetSdkVersion=36) using reflection: denied
+12-25 16:17:19.856 E/senger.ros3gram( 5600): hiddenapi: Accessing hidden field Lcom/android/internal/R$styleable;->View:[I (runtime_flags=0, domain=platform, api=max-target-q) from Lorg/telegram/ui/Components/RecyclerListView; (domain=app, TargetSdkVersion=36) using reflection: denied
+12-25 16:17:20.229 W/RemoteInputConnectionImpl( 5600): requestCursorUpdates on inactive InputConnection
+12-25 16:17:22.062 W/InteractionJankMonitor( 5600): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=r.messenger.ros3gram
+12-25 16:17:22.658 W/JobService( 5600): onNetworkChanged() not implemented in com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService. Must override in a subclass.
+12-25 16:17:22.896 E/ConsumerBase( 5600): [SurfaceTexture-0-5600-0] abandonLocked: ConsumerBase is abandoned!
+12-25 16:17:25.354 W/RemoteInputConnectionImpl( 5600): requestCursorUpdates on inactive InputConnection
+12-25 16:17:25.670 W/JobService( 5600): onNetworkChanged() not implemented in com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService. Must override in a subclass.
+12-25 16:17:29.163 W/RemoteInputConnectionImpl( 5600): requestCursorUpdates on inactive InputConnection
+12-25 16:17:34.097 E/tgnet   ( 5600): message_id 7723222447983037441 req_msg_id 7723222449332064256 connection(0x7a15e184f6f0, account0, dc2, type 1) rpc error 303: PHONE_MIGRATE_4
+12-25 16:17:34.800 E/tgnet   ( 5600): process handshake
+12-25 16:17:35.457 E/tgnet   ( 5600): process handshake
+12-25 16:17:36.496 E/tgnet   ( 5600): process handshake
+12-25 16:17:36.617 E/tgnet   ( 5600): process handshake
+12-25 16:17:37.041 E/tgnet   ( 5600): process handshake
+12-25 16:17:37.363 E/tgnet   ( 5600): process handshake
+12-25 16:17:37.556 E/tgnet   ( 5600): process handshake
+12-25 16:17:37.786 E/tgnet   ( 5600): process handshake
+12-25 16:17:37.958 E/tgnet   ( 5600): process handshake
+12-25 16:17:55.881 E/tgnet   ( 5600): message_id 7723222541632760833 req_msg_id 7723222542927991808 connection(0x7a15e1a9a740, account0, dc4, type 1) rpc error 401: SESSION_PASSWORD_NEEDED
+12-25 16:17:55.881 E/tgnet   ( 5600): request 0x7a1741887250 rpc error 401: SESSION_PASSWORD_NEEDED
+12-25 16:17:55.884 E/ConnectionsManager( 5600): org.telegram.tgnet.TLRPC$TL_auth_signIn@39eb581 got error 401 SESSION_PASSWORD_NEEDED
+12-25 16:17:57.194 W/RemoteInputConnectionImpl( 5600): requestCursorUpdates on inactive InputConnection
+12-25 16:18:56.997 W/System  ( 5600): ClassLoader referenced unknown path: 
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): Failed to load saved values from file /data/user/0/r.messenger.ros3gram/files/ShortcutInfoCompatSaver_share_targets/targets.xml. Old state removed, new added
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): java.io.FileNotFoundException: /data/user/0/r.messenger.ros3gram/files/ShortcutInfoCompatSaver_share_targets/targets.xml: open failed: ENOENT (No such file or directory)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at libcore.io.IoBridge.open(IoBridge.java:571)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at androidx.sharetarget.ShortcutsInfoSerialization.loadFromXml(ShortcutsInfoSerialization.java:123)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at androidx.sharetarget.ShortcutInfoCompatSaverImpl$1.run(ShortcutInfoCompatSaverImpl.java:140)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at libcore.io.Linux.open(Native Method)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:412)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:276)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:412)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at android.app.AndroidForwardingOs.open(AndroidForwardingOs.java:120)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	at libcore.io.IoBridge.open(IoBridge.java:557)
+12-25 16:18:57.078 E/ShortcutInfoCompatSaver( 5600): 	... 8 more
+12-25 16:18:57.188 E/SharedConfig( 5600): Save accounts: [0]
+12-25 16:18:57.188 E/SharedConfig( 5600): java.lang.Exception
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at org.telegram.messenger.SharedConfig.saveAccounts(SharedConfig.java:555)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at org.telegram.ui.LoginActivity.needFinishActivity(LoginActivity.java:1756)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at org.telegram.ui.LoginActivity.onAuthSuccess(LoginActivity.java:1842)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at org.telegram.ui.LoginActivity.onAuthSuccess(LoginActivity.java:1804)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at org.telegram.ui.LoginActivity.-$$Nest$monAuthSuccess(LoginActivity.java:0)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at org.telegram.ui.LoginActivity$LoginActivityPasswordView.lambda$onNextPressed$9$org-telegram-ui-LoginActivity$LoginActivityPasswordView(LoginActivity.java:5968)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at org.telegram.ui.LoginActivity$LoginActivityPasswordView$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at android.app.ActivityThread.main(ActivityThread.java:9884)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-25 16:18:57.188 E/SharedConfig( 5600): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:906)
+12-25 16:18:57.296 E/TLParseException( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.297 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.297 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:18:57.297 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:18:57.297 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:18:57.297 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.297 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:18:57.297 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:18:57.297 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:18:57.369 E/TLParseException( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.369 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.369 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:18:57.369 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:18:57.373 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:18:57.373 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.373 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:18:57.373 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:18:57.373 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:18:57.385 E/TLParseException( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.385 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.385 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:18:57.385 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:18:57.385 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:18:57.385 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.386 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:18:57.386 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:18:57.386 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:18:58.387 W/senger.ros3gram( 5600): Cleared Reference was only reachable from finalizer (only reported once)
+12-25 16:18:59.158 E/LocaleController( 5600): update locale to en
+12-25 16:18:59.352 W/RemoteInputConnectionImpl( 5600): requestCursorUpdates on inactive InputConnection
+12-25 16:18:59.569 E/tgnet   ( 5600): process handshake
+12-25 16:19:00.421 E/tgnet   ( 5600): process handshake
+12-25 16:19:00.608 E/tgnet   ( 5600): process handshake
+12-25 16:19:00.651 E/BitmapFactory( 5600): Unable to decode file: java.io.FileNotFoundException: /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-108488237247040266_97.jpg: open failed: ENOENT (No such file or directory)
+12-25 16:19:00.659 E/BitmapFactory( 5600): Unable to decode file: java.io.FileNotFoundException: /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5997068646955552354_97.jpg: open failed: ENOENT (No such file or directory)
+12-25 16:19:00.723 E/BitmapFactory( 5600): Unable to decode file: java.io.FileNotFoundException: /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-1372161301848106950_97.jpg: open failed: ENOENT (No such file or directory)
+12-25 16:19:00.759 E/BitmapFactory( 5600): Unable to decode file: java.io.FileNotFoundException: /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5985307832494441644_97.jpg: open failed: ENOENT (No such file or directory)
+12-25 16:19:00.788 E/BitmapFactory( 5600): Unable to decode file: java.io.FileNotFoundException: /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-343562165404412610_97.jpg: open failed: ENOENT (No such file or directory)
+12-25 16:19:01.148 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.148 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.148 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.148 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.148 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.148 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.148 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.148 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.148 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.148 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.148 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.281 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.281 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.281 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.281 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.281 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.281 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.281 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.281 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.281 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.281 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.281 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.329 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.329 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.329 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.329 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.329 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.329 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.329 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.329 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.329 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.329 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.329 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.350 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.350 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.350 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.350 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.350 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.350 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.350 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.350 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.350 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.350 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.350 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.412 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.412 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.412 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.412 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.412 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.412 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.412 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.412 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.412 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.412 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.412 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.413 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.413 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.413 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.413 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.413 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.413 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.413 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.413 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.413 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.413 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.413 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.462 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.462 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.462 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.462 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.462 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.462 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.462 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.462 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.462 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.462 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.462 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.463 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.463 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.463 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.463 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.463 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.463 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.463 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.463 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.463 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.463 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.463 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.470 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.470 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.470 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.470 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.470 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.470 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.470 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.470 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.470 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.470 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.470 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.488 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.488 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.488 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.488 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.488 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.489 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.489 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.489 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.489 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.489 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.489 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.493 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.495 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.495 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.496 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.496 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.496 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.496 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.496 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.496 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.496 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.496 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.526 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:01.526 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:01.526 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:01.526 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:01.526 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:01.526 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:01.526 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:01.526 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:01.526 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:01.526 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:01.526 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:01.602 E/tgnet   ( 5600): message_id 7723222823486158849 req_msg_id 7723222824802400256 connection(0x7a15e1a9a740, account0, dc4, type 1) rpc error 400: CHANNEL_PRIVATE
+12-25 16:19:01.603 E/tgnet   ( 5600): request 0x7a17418cfc50 rpc error 400: CHANNEL_PRIVATE
+12-25 16:19:01.606 E/ConnectionsManager( 5600): org.telegram.tgnet.TLRPC$TL_channels_getChannels@3a29cb5 got error 400 CHANNEL_PRIVATE
+12-25 16:19:01.654 E/tgnet   ( 5600): process handshake
+12-25 16:19:02.330 E/tgnet   ( 5600): process handshake
+12-25 16:19:03.264 E/tgnet   ( 5600): process handshake
+12-25 16:19:03.323 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:03.323 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:03.323 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:03.323 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:03.323 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:03.323 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:03.323 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:03.323 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:03.323 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:03.323 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:03.323 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:03.365 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:03.365 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:03.365 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:03.365 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:03.365 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:03.365 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:03.365 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:03.365 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:03.365 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:03.365 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:03.365 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:03.481 E/tgnet   ( 5600): process handshake
+12-25 16:19:04.107 E/tgnet   ( 5600): process handshake
+12-25 16:19:04.171 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:04.172 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:04.172 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:04.172 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:04.172 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:04.172 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:04.172 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:04.172 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:04.172 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:04.172 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:04.172 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:04.271 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:04.272 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:04.272 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:04.272 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:04.272 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:04.272 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:04.272 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:04.272 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:04.272 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:04.272 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:04.272 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:04.363 E/tgnet   ( 5600): process handshake
+12-25 16:19:06.483 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=292
+12-25 16:19:06.503 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=293
+12-25 16:19:06.505 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=296
+12-25 16:19:06.515 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=294
+12-25 16:19:06.518 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=297
+12-25 16:19:06.519 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:06.519 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:06.519 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:06.519 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:06.519 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:06.519 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:06.519 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:06.519 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:06.519 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:06.519 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:06.519 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:06.547 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=295
+12-25 16:19:06.554 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=304
+12-25 16:19:06.556 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-6035335474119291553_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-6035335474119291553_97.jpg retry = 0
+12-25 16:19:06.594 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=305
+12-25 16:19:06.596 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5976373158057461328_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5976373158057461328_97.jpg retry = 0
+12-25 16:19:06.605 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=308
+12-25 16:19:06.606 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-1336710255239866304_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-1336710255239866304_97.jpg retry = 0
+12-25 16:19:06.611 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=306
+12-25 16:19:06.613 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=302
+12-25 16:19:06.617 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=298
+12-25 16:19:06.618 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5830140439439282460_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5830140439439282460_97.jpg retry = 0
+12-25 16:19:06.618 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:06.618 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:06.618 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:06.618 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:06.618 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:06.619 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:06.619 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:06.619 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:06.619 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:06.619 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:06.619 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:06.621 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=299
+12-25 16:19:06.622 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:06.622 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:06.622 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:06.622 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:06.622 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:06.622 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:06.622 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:06.622 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:06.622 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:06.622 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:06.622 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:06.627 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=301
+12-25 16:19:06.628 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:06.628 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:06.628 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:06.628 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:06.628 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:06.628 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:06.628 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:06.628 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:06.628 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:06.628 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:06.628 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:06.628 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=300
+12-25 16:19:06.629 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:06.629 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:06.629 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:06.629 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:06.630 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:06.630 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:06.630 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:06.631 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:06.631 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:06.631 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:06.631 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:06.649 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=307
+12-25 16:19:06.650 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-839388535972800696_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-839388535972800696_97.jpg retry = 0
+12-25 16:19:06.692 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=314
+12-25 16:19:06.693 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5384068138255122575_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5384068138255122575_97.jpg retry = 0
+12-25 16:19:06.734 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=0 size=32768 token=316
+12-25 16:19:06.745 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=309
+12-25 16:19:06.746 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=311
+12-25 16:19:06.747 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=312
+12-25 16:19:06.752 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=310
+12-25 16:19:06.754 E/FileLoadOperation( 5600): received cancelled chunk after cancelRequests! offset=32768 size=32768 token=313
+12-25 16:19:06.762 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-6035335474119291553_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-6035335474119291553_97.jpg retry = 1
+12-25 16:19:06.798 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5976373158057461328_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5976373158057461328_97.jpg retry = 1
+12-25 16:19:06.810 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-1336710255239866304_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-1336710255239866304_97.jpg retry = 1
+12-25 16:19:06.822 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5830140439439282460_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5830140439439282460_97.jpg retry = 1
+12-25 16:19:06.853 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-839388535972800696_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-839388535972800696_97.jpg retry = 1
+12-25 16:19:06.895 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5384068138255122575_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5384068138255122575_97.jpg retry = 1
+12-25 16:19:06.965 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-6035335474119291553_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-6035335474119291553_97.jpg retry = 2
+12-25 16:19:06.999 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5976373158057461328_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5976373158057461328_97.jpg retry = 2
+12-25 16:19:07.014 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-1336710255239866304_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-1336710255239866304_97.jpg retry = 2
+12-25 16:19:07.025 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5830140439439282460_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5830140439439282460_97.jpg retry = 2
+12-25 16:19:07.033 E/TLParseException( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:19:07.033 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:19:07.033 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:19:07.033 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:19:07.033 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:19:07.034 W/System.err( 5600): org.telegram.tgnet.TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:19:07.034 W/System.err( 5600): 	at org.telegram.tgnet.TLObject.TLdeserialize(TLObject.java:101)
+12-25 16:19:07.035 W/System.err( 5600): 	at org.telegram.tgnet.TLRPC$Updates.TLdeserialize(TLRPC.java:50250)
+12-25 16:19:07.035 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.onUnparsedMessageReceived(ConnectionsManager.java:959)
+12-25 16:19:07.062 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-839388535972800696_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-839388535972800696_97.jpg retry = 2
+12-25 16:19:07.097 E/FileLoadOperation( 5600): unable to rename temp = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5384068138255122575_97.temp to final = /storage/emulated/0/Android/data/r.messenger.ros3gram/files/caches/-5384068138255122575_97.jpg retry = 2
+12-25 16:19:10.337 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.processRequestResult(FileLoadOperation.java:1863)
+12-25 16:19:10.337 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation.lambda$startDownloadRequest$30$org-telegram-messenger-FileLoadOperation(FileLoadOperation.java:2688)
+12-25 16:19:10.337 W/System.err( 5600): 	at org.telegram.messenger.FileLoadOperation$$ExternalSyntheticLambda22.run(D8$$SyntheticClass:0)
+12-25 16:19:10.337 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager.lambda$sendRequestInternal$12$org-telegram-tgnet-ConnectionsManager(ConnectionsManager.java:602)
+12-25 16:19:10.337 W/System.err( 5600): 	at org.telegram.tgnet.ConnectionsManager$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+12-25 16:19:10.338 W/System.err( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:10.338 W/System.err( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:10.338 W/System.err( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:10.338 W/System.err( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:10.338 W/System.err( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:10.338 W/System.err( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:11.024 E/tgnet   ( 5600): message_id 0 req_msg_id 7723222865544460288 connection(0x7a15e1a9a740, account0, dc4, type 1) rpc error 400: CHAT_ADMIN_REQUIRED
+12-25 16:19:11.024 E/tgnet   ( 5600): request 0x7a17418702d0 rpc error 400: CHAT_ADMIN_REQUIRED
+12-25 16:19:11.025 E/ConnectionsManager( 5600): org.telegram.tgnet.TLRPC$TL_channels_getParticipants@b474f82 got error 400 CHAT_ADMIN_REQUIRED
+12-25 16:19:11.149 E/tgnet   ( 5600): message_id 7723222864689911809 req_msg_id 7723222865819337728 connection(0x7a15e1a9a740, account0, dc4, type 1) rpc error 400: CHAT_ADMIN_REQUIRED
+12-25 16:19:11.149 E/tgnet   ( 5600): request 0x7a174185b490 rpc error 400: CHAT_ADMIN_REQUIRED
+12-25 16:19:11.150 E/ConnectionsManager( 5600): org.telegram.tgnet.TLRPC$TL_messages_getScheduledHistory@e6d5a7e got error 400 CHAT_ADMIN_REQUIRED
+12-25 16:19:11.473 W/RemoteInputConnectionImpl( 5600): requestCursorUpdates on inactive InputConnection
+12-25 16:19:13.918 E/RippleDrawable( 5600): The RippleDrawable.STYLE_PATTERNED animation is not supported for a non-hardware accelerated Canvas. Skipping animation.
+12-25 16:19:15.721 E/AndroidRuntime( 5600): FATAL EXCEPTION: main
+12-25 16:19:15.721 E/AndroidRuntime( 5600): Process: r.messenger.ros3gram, PID: 5600
+12-25 16:19:15.721 E/AndroidRuntime( 5600): android.view.WindowManager$BadTokenException: Unable to add window -- token null is not valid; is your activity running?
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.view.ViewRootImpl.setView(ViewRootImpl.java:1945)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:515)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:189)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.app.Dialog.show(Dialog.java:356)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at org.telegram.ui.Components.Bulletin$BulletinWindow.show(Bulletin.java:2653)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at org.telegram.ui.Components.Bulletin$BulletinWindow$BulletinWindowLayout.addView(Bulletin.java:2672)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at org.telegram.ui.Components.Bulletin.show(Bulletin.java:408)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at org.telegram.ui.Components.Bulletin.show(Bulletin.java:264)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.attachCurrent(BottomProgress.kt:102)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.createBar(BottomProgress.kt:94)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.showLoading$lambda$2(BottomProgress.kt:24)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.$r8$lambda$MbOnQFPRsuBVF9QlUNJMqdDrKtA(BottomProgress.kt:0)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.UIUtil.runOnUIThread$lambda$0(UIUtil.kt:15)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.UIUtil.$r8$lambda$_V17I2rhMEnc8hp5ad1xYo0vqY8(UIUtil.kt:0)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at tw.nekomimi.nekogram.utils.UIUtil$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at android.app.ActivityThread.main(ActivityThread.java:9884)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-25 16:19:15.721 E/AndroidRuntime( 5600): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:906)
+12-25 16:19:15.721 E/nagram  ( 5600): from Thread[main,5,main]
+12-25 16:19:15.721 E/nagram  ( 5600): android.view.WindowManager$BadTokenException: Unable to add window -- token null is not valid; is your activity running?
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.view.ViewRootImpl.setView(ViewRootImpl.java:1945)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:515)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:189)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.app.Dialog.show(Dialog.java:356)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at org.telegram.ui.Components.Bulletin$BulletinWindow.show(Bulletin.java:2653)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at org.telegram.ui.Components.Bulletin$BulletinWindow$BulletinWindowLayout.addView(Bulletin.java:2672)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at org.telegram.ui.Components.Bulletin.show(Bulletin.java:408)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at org.telegram.ui.Components.Bulletin.show(Bulletin.java:264)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.attachCurrent(BottomProgress.kt:102)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.createBar(BottomProgress.kt:94)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.showLoading$lambda$2(BottomProgress.kt:24)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress.$r8$lambda$MbOnQFPRsuBVF9QlUNJMqdDrKtA(BottomProgress.kt:0)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.BottomProgress$$ExternalSyntheticLambda4.invoke(D8$$SyntheticClass:0)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.UIUtil.runOnUIThread$lambda$0(UIUtil.kt:15)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.UIUtil.$r8$lambda$_V17I2rhMEnc8hp5ad1xYo0vqY8(UIUtil.kt:0)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at tw.nekomimi.nekogram.utils.UIUtil$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.os.Handler.handleCallback(Handler.java:1080)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.os.Handler.dispatchMessage(Handler.java:126)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.os.Looper.loopOnce(Looper.java:285)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at android.app.ActivityThread.main(ActivityThread.java:9884)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+12-25 16:19:15.721 E/nagram  ( 5600): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:906)
+12-25 16:20:38.474 E/tgnet   ( 5600): socket event has EPOLLRDHUP

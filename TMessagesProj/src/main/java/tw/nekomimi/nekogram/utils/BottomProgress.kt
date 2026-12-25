@@ -3,6 +3,7 @@ package tw.nekomimi.nekogram.utils
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.ui.Components.Bulletin
 import org.telegram.ui.Components.BulletinFactory
+import org.telegram.ui.LaunchActivity
 
 object BottomProgress {
 
@@ -97,9 +98,15 @@ object BottomProgress {
 
     private fun attachCurrent() {
         val bar = layout ?: return
-        val b = BulletinFactory.of(Bulletin.BulletinWindow.make(ApplicationLoader.applicationContext), null)
-            .create(bar, -1)
-        b.show()
+        // A BulletinWindow made from the application context is a Dialog with no window token:
+        // show() throws BadTokenException on the UI thread and the crash handler leaves a frozen zombie.
+        val fragment = LaunchActivity.getSafeLastFragment() ?: return
+        val b = BulletinFactory.of(fragment).create(bar, -1)
+        try {
+            b.show()
+        } catch (e: Throwable) {
+            return
+        }
         bulletin = b
     }
 

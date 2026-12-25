@@ -46948,6 +46948,8 @@ public class ChatActivity extends BaseFragment implements
             }
             if (!pageTexts.isEmpty()) {
                 state.pending.incrementAndGet();
+                final int lowestId = lowest;
+                final int pageCount = res.messages.size();
                 new Thread(() -> {
                     try {
                         StringBuilder joined = new StringBuilder();
@@ -46958,19 +46960,27 @@ public class ChatActivity extends BaseFragment implements
                         session.append(ProxyUtil.parseProxyLinks(links));
                     } finally {
                         state.pending.decrementAndGet();
-                        AndroidUtilities.runOnUIThread(() -> state.maybeFinish(session));
+                        AndroidUtilities.runOnUIThread(() -> {
+                            session.onSettled(() -> nkProxyContinuePage(query, lowestId, pageCount, req.limit, page, session, state));
+                            state.maybeFinish(session);
+                        });
                     }
                 }).start();
-            }
-            if (!session.isActive() || session.limitReached()) {
-                return;
-            }
-            if (res.messages.size() >= req.limit && lowest > 0) {
-                nkSearchChatProxies(query, lowest, page + 1, session, state);
             } else {
-                nkNextProxySearchQuery(query, session, state);
+                nkProxyContinuePage(query, lowest, res.messages.size(), req.limit, page, session, state);
             }
         }));
+    }
+
+    private void nkProxyContinuePage(String query, int lowestId, int pageCount, int reqLimit, int page, ProxyBatchTester.Session session, NkProxyImportState state) {
+        if (!session.isActive() || session.limitReached()) {
+            return;
+        }
+        if (pageCount >= reqLimit && lowestId > 0) {
+            nkSearchChatProxies(query, lowestId, page + 1, session, state);
+        } else {
+            nkNextProxySearchQuery(query, session, state);
+        }
     }
 
     private void nkNextProxySearchQuery(String query, ProxyBatchTester.Session session, NkProxyImportState state) {

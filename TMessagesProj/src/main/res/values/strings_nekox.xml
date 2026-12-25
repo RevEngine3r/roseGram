@@ -135,6 +135,7 @@
     <string name="TrojanSNI">SNI (Optional)</string>
     <string name="ProxyRemarks">Remarks</string>
     <string name="RetestPing">Retest ping for all servers</string>
+    <string name="TestAndConnectProxies">Test all and connect to the fastest</string>
     <string name="ReorderByPing">Reorder servers by ping</string>
     <string name="ExportProxies">Export servers to file</string>
     <string name="ImportProxies">Import servers from file</string>

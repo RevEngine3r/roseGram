@@ -1,0 +1,771 @@
+12-25 16:18:57.297 E/FileLog ( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.373 E/FileLog ( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:18:57.385 E/FileLog ( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:19:01.148 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5789472029764861185_97.jpg offset 65536 0 reqToken=154 (state=3)
+12-25 16:19:01.281 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -108488237247040266_97.jpg offset 32768 0 reqToken=155 (state=3)
+12-25 16:19:01.328 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5789472029764861185_97.jpg offset 32768 0 reqToken=147 (state=3)
+12-25 16:19:01.350 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -108488237247040266_97.jpg offset 65536 0 reqToken=161 (state=3)
+12-25 16:19:01.412 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -974003475433236504_97.jpg offset 32768 0 reqToken=162 (state=3)
+12-25 16:19:01.412 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -31512373075487486_97.jpg offset 32768 0 reqToken=166 (state=3)
+12-25 16:19:01.462 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -974003475433236504_97.jpg offset 65536 0 reqToken=165 (state=3)
+12-25 16:19:01.463 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -31512373075487486_97.jpg offset 65536 0 reqToken=168 (state=3)
+12-25 16:19:01.470 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5965221172394179823_97.jpg offset 65536 0 reqToken=173 (state=3)
+12-25 16:19:01.487 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -31512373075487486_97.jpg offset 98304 0 reqToken=172 (state=3)
+12-25 16:19:01.493 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5965221172394179823_97.jpg offset 32768 0 reqToken=169 (state=3)
+12-25 16:19:01.526 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5965221172394179823_97.jpg offset 98304 0 reqToken=174 (state=3)
+12-25 16:19:03.323 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5985307832494441644_97.jpg offset 32768 0 reqToken=261 (state=3)
+12-25 16:19:03.365 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5985307832494441644_97.jpg offset 65536 0 reqToken=263 (state=3)
+12-25 16:19:04.171 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -1372161301848106950_97.jpg offset 589824 0 reqToken=281 (state=3)
+12-25 16:19:04.271 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -1372161301848106950_97.jpg offset 622592 0 reqToken=283 (state=3)
+12-25 16:19:06.519 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -6035335474119291553_97.jpg offset 32768 0 reqToken=297 (state=3)
+12-25 16:19:06.618 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5976373158057461328_97.jpg offset 32768 0 reqToken=298 (state=3)
+12-25 16:19:06.622 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -5830140439439282460_97.jpg offset 32768 0 reqToken=299 (state=3)
+12-25 16:19:06.628 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -1336710255239866304_97.jpg offset 32768 0 reqToken=301 (state=3)
+12-25 16:19:06.629 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -839388535972800696_97.jpg offset 32768 0 reqToken=300 (state=3)
+12-25 16:19:07.034 E/FileLog ( 5600): TLParseException: can't parse magic f35c6d01 in org.telegram.tgnet.TLRPC$Updates. Source: NETWORK
+12-25 16:19:10.337 E/FileLog ( 5600): IgnoreSentException: trying to write to finished file -4954434240288329332_97.jpg offset 32768 0 reqToken=345 (state=3)
+12-25 16:19:24.194 E/FileLog ( 5600): ANR thread dump
+12-25 16:19:24.194 E/FileLog ( 5600): Thread: FileObserver
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.FileObserver$ObserverThread.observe(Native Method)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.FileObserver$ObserverThread.run(FileObserver.java:118)
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): Thread: Firebase Background Thread #0
+12-25 16:19:24.194 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): Thread: SentryAsyncConnection-0
+12-25 16:19:24.194 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): Thread: SentryExecutorServiceThreadFactory-0
+12-25 16:19:24.194 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1170)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): Thread: RenderThread
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): Thread: SurfaceSyncGroupTimer
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): 
+12-25 16:19:24.194 E/FileLog ( 5600): Thread: queued-work-looper
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.194 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: notificationsQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: binder:5600_5
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: ProtoLogConfigListener
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: pool-16-thread-1
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.PriorityBlockingQueue.take(PriorityBlockingQueue.java:539)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: HeapTaskDaemon
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: phoneBookQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: fileUploadQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Firebase Background Thread #1
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Lottie-0
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: SpoilerEffectBitmapFactory
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue.run(DispatchQueue.java:141)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: ReferenceQueueDaemon
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Object.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Object.java:528)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Daemons$ReferenceQueueDaemon.runInternal(Daemons.java:260)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Daemons$Daemon.run(Daemons.java:135)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Lottie-3
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: GoogleApiHandler
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Okio Watchdog
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.android.okhttp.okio.AsyncTimeout.awaitTimeout(AsyncTimeout.java:325)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.android.okhttp.okio.AsyncTimeout.access$000(AsyncTimeout.java:42)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.android.okhttp.okio.AsyncTimeout$Watchdog.run(AsyncTimeout.java:288)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: TAG
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1170)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.android.gms.common.util.concurrent.zza.run(com.google.android.gms:play-services-basement@@18.9.0:2)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: FinalizerDaemon
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Object.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:207)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:228)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:348)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Daemons$Daemon.run(Daemons.java:135)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: externalNetworkQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: binder:5600_2
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Firebase-Messaging-Init
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1170)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.android.gms.common.util.concurrent.zza.run(com.google.android.gms:play-services-basement@@18.9.0:2)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Firebase Background Thread #2
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: recordQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: android.bg
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Profile Saver
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: pool-23-thread-1
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1170)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: binder:5600_1
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: imageLoadQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: ConnectivityThread
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: fileEncodingQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: ANRDetector
+12-25 16:19:24.195 E/FileLog ( 5600): 	at dalvik.system.VMStack.getThreadStackTrace(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.getStackTrace(Thread.java:2849)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.getAllStackTraces(Thread.java:2916)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.FileLog.dumpANR(FileLog.java:518)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.ApplicationLoader$$ExternalSyntheticLambda9.run(D8$$SyntheticClass:0)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.ANRDetector.run(ANRDetector.java:149)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.ANRDetector.$r8$lambda$ElE6knITbC_m_RV4zMQw5-W9k8k(ANRDetector.java:0)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.ANRDetector$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: binder:5600_4
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: hwuiTask0
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: cache generator queue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue.run(DispatchQueue.java:141)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Firebase-Messaging-Task
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.android.gms.common.util.concurrent.zza.run(com.google.android.gms:play-services-basement@@18.9.0:2)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: searchQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Signal Catcher
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: cacheThumbOutQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: DefaultDispatcher-worker-1
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:417)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: cacheClearQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: themeQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: stageQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: SystemEventsReceiver
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: pool-12-thread-1
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: OkHttp ConnectionPool
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.android.okhttp.ConnectionPool$1.run(ConnectionPool.java:106)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: ConscryptStatsLogWriter
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.android.org.conscrypt.metrics.StatsLogImpl.lambda$startWriterThread$0(StatsLogImpl.java:116)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.android.org.conscrypt.metrics.StatsLogImpl.$r8$lambda$pJ0gOTL71EVYqteP615v2LjImTM(StatsLogImpl.java:0)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.android.org.conscrypt.metrics.StatsLogImpl$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:2)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: writeFileQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: MessengerIpcClient
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1170)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.android.gms.common.util.concurrent.zza.run(com.google.android.gms:play-services-basement@@18.9.0:2)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: mediaSendQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: binder:5600_6
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: globalQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: thumbGeneratingQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: FinalizerWatchdogDaemon
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Object.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Object.java:528)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Daemons$FinalizerWatchdogDaemon.sleepUntilNeeded(Daemons.java:481)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Daemons$FinalizerWatchdogDaemon.runInternal(Daemons.java:461)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Daemons$Daemon.run(Daemons.java:135)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Lottie-1
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: statsSaveQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: hwuiTask1
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: logQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: AsyncTask #3
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedTransferQueue$DualNode.await(LinkedTransferQueue.java:458)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.SynchronousQueue$Transferer.xferLifo(SynchronousQueue.java:194)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.SynchronousQueue.xfer(SynchronousQueue.java:235)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.SynchronousQueue.take(SynchronousQueue.java:318)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: binder:5600_3
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Jit thread pool worker thread 0
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Firebase Background Thread #3
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: GmsDynamite
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Object.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Object.wait(Object.java:528)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.android.gms.dynamite.zza.run(com.google.android.gms:play-services-basement@@18.9.0:2)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: ExoPlayer:BackgroundExecutor
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Firebase-Messaging-Topics-Io
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1170)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:899)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at com.google.android.gms.common.util.concurrent.zza.run(com.google.android.gms:play-services-basement@@18.9.0:2)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: io.sentry.android.core.internal.util.SentryFrameMetricsCollector
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.HandlerThread.run(HandlerThread.java:143)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: DefaultDispatcher-worker-2
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:417)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: chatThemeQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: files_database_queue_0
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Lottie-2
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:376)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(AbstractQueuedSynchronizer.java:520)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.unmanagedBlock(ForkJoinPool.java:3797)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3738)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:1752)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1026)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1086)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.lang.Thread.run(Thread.java:1571)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: updateTextureLightningQueue
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue.run(DispatchQueue.java:141)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: Thread-20
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: DefaultDispatcher-worker-3
+12-25 16:19:24.195 E/FileLog ( 5600): 	at jdk.internal.misc.Unsafe.park(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at java.util.concurrent.locks.LockSupport.parkNanos(LockSupport.java:417)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.park(CoroutineScheduler.kt:855)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.tryPark(CoroutineScheduler.kt:803)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:751)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): Thread: storageQueue_0
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.nextLegacy(MessageQueue.java:870)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.MessageQueue.next(MessageQueue.java:772)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loopOnce(Looper.java:221)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at android.os.Looper.loop(Looper.java:390)
+12-25 16:19:24.195 E/FileLog ( 5600): 	at org.telegram.messenger.DispatchQueue2.run(DispatchQueue2.java:226)
+12-25 16:19:24.195 E/FileLog ( 5600): 
+12-25 16:19:24.195 E/FileLog ( 5600): 

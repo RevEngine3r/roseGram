@@ -528,11 +528,13 @@ public class ApplicationLoader extends Application {
                             @Override
                             public void onAvailable(@NonNull Network network) {
                                 lastKnownNetworkType = -1;
+                                ProxyRotationController.onNetworkChanged(network);
                             }
 
                             @Override
                             public void onCapabilitiesChanged(@NonNull Network network, @NonNull NetworkCapabilities networkCapabilities) {
                                 lastKnownNetworkType = -1;
+                                ProxyRotationController.onNetworkChanged(network);
                             }
                         };
                         connectivityManager.registerDefaultNetworkCallback(networkCallback);

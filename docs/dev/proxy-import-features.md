@@ -81,3 +81,22 @@
 - `ProxyBatchTester` API:`startStream(account, limit)` 返回公开 `Session`(`append/finishAppending/isActive/limitReached/cancel`);一次性入口 `testAndAdd` 内部同一实现(append + finishAppending)。进度条只在出现真实候选后显示(带取消),纯 Loading 场景完成时回落为 toast。
 - `showLoading` 兜底 60s → 180s(两轮 search 在慢网下可超过 60s)。
 - 编译验证:`:TMessagesProj:compileDebugJavaWithJavac` BUILD SUCCESSFUL(2026-12-25);真机大频道场景待复测。
+
+## 2026-12-25 频道导入再次"冻结"根因:BottomProgress 用 Application context 弹 BulletinWindow(已修复)
+
+- 现象:模拟器复现,点「导入聊天中的代理」后界面永久定格(非掉帧),触屏 15s 后系统 ANR;进程仍存活、logcat 无崩溃弹窗。
+- 取证链:debuggerd 无 root 不可用 → 应用自身 ANRDetector 的 `Thread.getAllStackTraces` dump 里**没有 main 线程**;`/proc/<pid>/task/<pid>` 显示 main 处于 `futex_wait`;最终从 dropbox `data_app_anr`(16:25:12)拿到 main 原生栈:`AndroidRuntime::start → DestroyJavaVM → WaitForOtherNonDaemonThreadsToExit`——main 的 Java `ActivityThread.main()` 已经返回,进程卡在"等所有非守护线程退出",而 Telegram 的 DispatchQueue2 队列线程全是非守护线程 → 永不退出 → 半死僵尸。
+- 直接死因(logcat 16:19:15.72):`WindowManager$BadTokenException: token null`,栈:`BottomProgress.attachCurrent → Bulletin$BulletinWindow.show`。`BottomProgress` 用 `ApplicationLoader.applicationContext` 创建 BulletinWindow——Dialog 没有 activity 就没有 window token;`isSafeToShow(appContext)` 对非 Activity 恒为 true,挡不住。触发时机:频道导入点击后 `showLoading()` 立刻挂窗。
+- 为什么表现为"冻结"而不是闪退:实验设置里的 catch-crashes 吞掉了主线程未捕获异常,main 沿 Looper 退出但进程未死(见上),窗口停留在最后一帧。
+- 修复(`tw/nekomimi/nekogram/utils/BottomProgress.kt` `attachCurrent()`):本 fork 的 MessagesController/ApplicationLoader 没有 `getCurrentActivity`/`getMainActivity`(13.x API 已移除),改用 fork 自身的惯例入口 `LaunchActivity.getSafeLastFragment()` + `BulletinFactory.of(fragment).create(bar, -1)`——这条路径生成的是挂在 fragment 视图容器上的 Bulletin(`Bulletin.make(BaseFragment,…)`),不是 Dialog,不存在 window token 问题;无可见 fragment 时直接跳过挂窗,`update()`/`finish()` 在 `bar.parent == null` 时会重试,进度条稍后补上;`show()` 外再包一层 try/catch 兜底。全仓其余 `BulletinWindow.make` 用法均传 activity context,本处是唯一例外。
+- 验证:`assembleDebug` 后模拟器重装,大频道「导入聊天中的代理」全流程复测。用户已确认冻结消失(2026-12-25)。
+
+## 2026-12-25 逐页测试门控:测完当前页候选才拉下一页,满 limit 立即停
+
+- 反馈:修复冻结后频道导入先一次性收集 532 个候选再慢慢测(15 测 3 可用)——原流式实现只做了"每页解析后即 append",但翻页不受测试进度约束,页到即翻,候选在队列里越积越多。
+- 需求(用户明确):从当前已加载消息提取代理→测试这批→够 limit(默认 10 个可用)就停,不够再拉下一页,如此往复。
+- 实现:
+  - `ProxyBatchTester.Session` 新增 `onSettled(action)`:当"已 append 的候选全部测完"(`running==0 && next>=candidates.size`)或会话结束(取消/完成/达 limit)时在 UI 线程执行 action;`deliver` 尾、`append` 尾、`finish`、`cancel` 均调 `fireSettled()`。
+  - `ChatActivity.nkSearchChatProxies` 响应处理:有文本的页,在解析线程 finally 的 UI 任务里先 `session.onSettled(→ nkProxyContinuePage)` 再 `state.maybeFinish`;`nkProxyContinuePage` 统一做 活跃/limit 检查后决定翻页或换查询词(`"proxy"`→`"socks"`)。无文本页直接继续。`UIUtil.runOnUIThread` 与 `AndroidUtilities.runOnUIThread` 同为 main handler FIFO,append 先于注册执行,无竞态。
+  - 效果:每页最多几十个候选,测完(含 30s 超时判失败)才请求下一页;任一时刻测到第 10 个可用即 `finish()` 入库并停止翻页,不再出现"先收几百个再排队测"。
+- 验证:重编译安装后频道导入复测,观察进度条候选总数应接近"已测数"而非整频道匹配数。

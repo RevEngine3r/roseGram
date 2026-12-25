@@ -440,6 +440,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private final static int na_menu_update_subscriptions = 1008;
     private final static int na_menu_manage_subscriptions = 1009;
     private final static int na_menu_test_and_clean = 1010;
+    private final static int na_menu_test_and_connect = 1011;
 
     @Override
     public View createView(Context context) {
@@ -466,6 +467,16 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         otherItem.addSubItem(na_menu_add_import_from_clipboard, LocaleController.getString("ImportProxyFromClipboard", R.string.ImportProxyFromClipboard)).setOnClickListener((v) -> ProxyUtil.importFromClipboard(getParentActivity()));
         otherItem.addSubItem(na_menu_retest_ping, LocaleController.getString("RetestPing", R.string.RetestPing)).setOnClickListener((v) -> {
             checkProxyList(true);
+            for (int a = proxyStartRow; a < proxyEndRow; a++) {
+                RecyclerListView.Holder holder = (RecyclerListView.Holder) listView.findViewHolderForAdapterPosition(a);
+                if (holder != null) {
+                    TextDetailProxyCell cell = (TextDetailProxyCell) holder.itemView;
+                    cell.updateStatus();
+                }
+            }
+        });
+        otherItem.addSubItem(na_menu_test_and_connect, LocaleController.getString("TestAndConnectProxies", R.string.TestAndConnectProxies)).setOnClickListener((v) -> {
+            ProxyRotationController.testNowAndConnect();
             for (int a = proxyStartRow; a < proxyEndRow; a++) {
                 RecyclerListView.Holder holder = (RecyclerListView.Holder) listView.findViewHolderForAdapterPosition(a);
                 if (holder != null) {
@@ -574,6 +585,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 TextCheckCell textCheckCell = (TextCheckCell) view;
                 textCheckCell.setChecked(SharedConfig.proxyRotationEnabled);
                 SharedConfig.saveConfig();
+                ProxyRotationController.settingsChanged();
 
                 updateRows(true);
             } else if (position >= proxyStartRow && position < proxyEndRow) {
@@ -1133,6 +1145,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         chooseView.setCallback(i -> {
                             SharedConfig.proxyRotationTimeout = i;
                             SharedConfig.saveConfig();
+                            ProxyRotationController.settingsChanged();
                         });
                         chooseView.setOptions(SharedConfig.proxyRotationTimeout, values);
                     }

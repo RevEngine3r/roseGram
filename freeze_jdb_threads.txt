@@ -1,0 +1,84 @@
+Set uncaught java.lang.Throwable
+Set deferred uncaught java.lang.Throwable
+Initializing jdb ...
+> Group system:
+  (java.lang.Thread)41596                                            Signal Catcher                                                   cond. waiting
+  (java.lang.Thread)41597                                            ADB-JDWP Connection Control Thread                               cond. waiting
+  (java.lang.Thread)41598                                            ReferenceQueueDaemon                                             cond. waiting
+  (java.lang.Thread)41599                                            FinalizerDaemon                                                  cond. waiting
+  (java.lang.Thread)41600                                            HeapTaskDaemon                                                   cond. waiting
+  (java.lang.Thread)41601                                            FinalizerWatchdogDaemon                                          cond. waiting
+  (java.lang.Thread)41606                                            Profile Saver                                                    running
+Group main:
+  (java.lang.Thread)41602                                            binder:5600_1                                                    running
+  (java.lang.Thread)41603                                            binder:5600_2                                                    running
+  (java.lang.Thread)41604                                            binder:5600_3                                                    running
+  (java.lang.Thread)41605                                            binder:5600_4                                                    running
+  (java.lang.Thread)41607                                            Firebase Background Thread #0                                    cond. waiting
+  (android.os.FileObserver$ObserverThread)41608                      FileObserver                                                     running
+  (java.lang.Thread)41609                                            Firebase Background Thread #1                                    cond. waiting
+  (java.lang.Thread)41610                                            Firebase Background Thread #2                                    cond. waiting
+  (android.os.HandlerThread)41611                                    GoogleApiHandler                                                 running
+  (java.lang.Thread)41612                                            Firebase-Messaging-Init                                          cond. waiting
+  (java.lang.Thread)41613                                            Firebase-Messaging-Topics-Io                                     cond. waiting
+  (java.lang.Thread)41614                                            TAG                                                              cond. waiting
+  (java.lang.Thread)41615                                            Firebase Background Thread #3                                    cond. waiting
+  (kotlinx.coroutines.scheduling.CoroutineScheduler$Worker)41616     DefaultDispatcher-worker-1                                       cond. waiting
+  (kotlinx.coroutines.scheduling.CoroutineScheduler$Worker)41617     DefaultDispatcher-worker-3                                       cond. waiting
+  (kotlinx.coroutines.scheduling.CoroutineScheduler$Worker)41618     DefaultDispatcher-worker-2                                       cond. waiting
+  (java.lang.Thread)41619                                            pool-12-thread-1                                                 cond. waiting
+  (org.telegram.messenger.DispatchQueue2)41620                       stageQueue                                                       running
+  (org.telegram.messenger.DispatchQueue2)41621                       globalQueue                                                      running
+  (org.telegram.messenger.DispatchQueue2)41622                       cacheClearQueue                                                  running
+  (org.telegram.messenger.DispatchQueue2)41623                       themeQueue                                                       running
+  (org.telegram.messenger.DispatchQueue2)41624                       searchQueue                                                      running
+  (org.telegram.messenger.DispatchQueue2)41625                       phoneBookQueue                                                   running
+  (org.telegram.messenger.DispatchQueue2)41626                       externalNetworkQueue                                             running
+  (java.lang.Thread)41627                                            MessengerIpcClient                                               cond. waiting
+  (org.telegram.messenger.DispatchQueue2)41628                       logQueue                                                         running
+  (io.sentry.SentryExecutorService$SentryExecutorServiceThread)41629 SentryExecutorServiceThreadFactory-0                             cond. waiting
+  (android.net.ConnectivityThread)41630                              ConnectivityThread                                               running
+  (android.os.HandlerThread)41631                                    SystemEventsReceiver                                             running
+  (java.lang.Thread)41632                                            SentryAsyncConnection-0                                          cond. waiting
+  (java.lang.Thread)41633                                            ANRDetector                                                      sleeping
+  (java.lang.Thread)41634                                            ConscryptStatsLogWriter                                          cond. waiting
+  (com.android.okhttp.okio.AsyncTimeout$Watchdog)41635               Okio Watchdog                                                    cond. waiting
+  (org.telegram.messenger.DispatchQueue2)41636                       cacheThumbOutQueue                                               running
+  (org.telegram.messenger.DispatchQueue2)41637                       thumbGeneratingQueue                                             running
+  (org.telegram.messenger.DispatchQueue2)41638                       imageLoadQueue                                                   running
+  (org.telegram.messenger.DispatchQueue2)41639                       fileUploadQueue                                                  running
+  (java.lang.Thread)41640                                            pool-16-thread-1                                                 cond. waiting
+  (org.telegram.messenger.DispatchQueue2)41641                       storageQueue_0                                                   running
+  (java.lang.Thread)41642                                            RenderThread                                                     running
+  (android.os.HandlerThread)41643                                    queued-work-looper                                               running
+  (org.telegram.messenger.DispatchQueue2)41644                       notificationsQueue                                               running
+  (android.os.HandlerThread)41645                                    io.sentry.android.core.internal.util.SentryFrameMetricsCollector running
+  (java.lang.Thread)41646                                            Lottie-0                                                         cond. waiting
+  (java.lang.Thread)41647                                            Thread-20                                                        running
+  (org.telegram.messenger.DispatchQueue2)41648                       statsSaveQueue                                                   running
+  (java.lang.Thread)41649                                            Lottie-1                                                         cond. waiting
+  (java.lang.Thread)41650                                            Lottie-2                                                         cond. waiting
+  (org.telegram.messenger.DispatchQueue2)41651                       recordQueue                                                      running
+  (org.telegram.messenger.DispatchQueue2)41652                       fileEncodingQueue                                                running
+  (org.telegram.messenger.DispatchQueue)41653                        updateTextureLightningQueue                                      running
+  (java.lang.Thread)41654                                            ProtoLogConfigListener                                           cond. waiting
+  (java.lang.Thread)41655                                            hwuiTask1                                                        running
+  (java.lang.Thread)41656                                            hwuiTask0                                                        running
+  (java.lang.Thread)41657                                            Firebase-Messaging-Task                                          cond. waiting
+  (com.android.internal.os.BackgroundThread)41658                    android.bg                                                       running
+  (android.os.HandlerThread)41659                                    SurfaceSyncGroupTimer                                            running
+  (java.lang.Thread)41660                                            binder:5600_5                                                    running
+  (java.lang.Thread)41661                                            Lottie-3                                                         cond. waiting
+  (org.telegram.messenger.DispatchQueue2)41662                       mediaSendQueue                                                   running
+  (java.lang.Thread)41663                                            binder:5600_6                                                    running
+  (java.lang.Thread)41664                                            AsyncTask #3                                                     cond. waiting
+  (java.lang.Thread)41666                                            pool-23-thread-1                                                 cond. waiting
+  (org.telegram.messenger.DispatchQueue2)41667                       writeFileQueue                                                   running
+  (org.telegram.messenger.DispatchQueue2)41668                       files_database_queue_0                                           running
+  (org.telegram.messenger.DispatchQueue2)41669                       chatThemeQueue                                                   running
+  (java.lang.Thread)41670                                            ExoPlayer:BackgroundExecutor                                     cond. waiting
+  (org.telegram.messenger.DispatchQueue)41671                        SpoilerEffectBitmapFactory                                       running
+  (org.telegram.messenger.DispatchQueue)41672                        cache generator queue                                            running
+Group dynamiteLoader:
+  (com.google.android.gms.dynamite.zza)41665                         GmsDynamite                                                      cond. waiting
+> 
