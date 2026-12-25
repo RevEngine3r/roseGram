@@ -29,7 +29,8 @@
 
 ## 收紧/新增的隐藏开关
 
-- 禁用stories：`NaConfig.disableStories` 原本只隐藏 UI；现 `StoriesController.loadStories()` 与 `loadFromServer()` 直接不发请求（彻底关闭拉取）。
+- 禁用stories：`NaConfig.disableStories` 原本只隐藏 UI；现 `StoriesController.loadStories()` 与 `loadFromServer()` 直接不发请求（彻底关闭拉取）。2026-12-25：Story 区（`DisableStories` / `DisableSendReadStories`）移出 `ShowHiddenFeature` 门控，在实验设置页始终可见；同时删除了门控关闭时对 `DisableSendReadStories` 的强制重置（此前 `DisableStories` 会在行被隐藏的情况下保持禁用状态，无法恢复）。
+- 2026-12-25：彻底移除 `NekoExperimentalSettingsActivity` 中的 `ShowHiddenFeature` 门控——全部隐藏功能行（localPremium、ghost mode、forceCopy、flagSecure、sponsored、ignoreBlocked、regex filters、chatAction、choosingSticker、stories 等）常驻实验设置页，且不再有强制重置。设置页版本号长按 10 次 / 资料页长按 5 次的彩蛋仍会翻转 `ShowHiddenFeature` 值，但已无实际作用。
 - 代理赞助频道：沿用 `NekoConfig.hideProxySponsorChannel`（默认关，入口在常规与实验设置页）。
 - 搜索广告：新增 `NaConfig.hideSearchAds`（键 `HideSearchAds`，默认关），在 `DialogsSearchAdapter` 与 `hideSponsoredMessage` 并联，命中即跳过 `contacts.getSponsoredPeers` 请求。会话内广告仍由 `NekoConfig.hideSponsoredMessage` 控制。
 - 忽略内容限制：`NekoConfig.ignoreContentRestrictions`（默认已是 true）补回了设置页开关行（此前 UI 被注释隐藏）。

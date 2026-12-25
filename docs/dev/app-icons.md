@@ -63,3 +63,20 @@ Date: 2026-12-24
   old + new cells, binds selection from `selectedIndex` instead of a
   `PackageManager.getComponentEnabledSetting` binder call per bind, and no longer subscribes
   to its own bulletin notification.
+
+## 2026-12-25 default launcher icon artwork swap
+
+- User supplied a new default-icon image (red rose-petal paper plane on a dark starfield,
+  3500x3500, chosen because the plane sits centered with generous margin). It replaces the
+  classic official Telegram plane artwork for the **default** icon only; all 37 alternate
+  icons are untouched.
+- Regenerated from the source via PIL (LANCZOS) in `TMessagesProj/src/main/res/`:
+  - `mipmap-*/ic_launcher.png` (48/72/96/144/192) — full-bleed square.
+  - `mipmap-*/ic_launcher_round.png` — same with an antialiased circular alpha mask.
+  - `mipmap-*/icon_foreground.png` + `icon_foreground_round.png` (108/162/216/324/432) —
+    full-bleed adaptive foreground, matching the previous opaque-square convention, so the
+    adaptive background (`icon_background`) stays fully covered under any mask shape.
+- `mipmap-anydpi-v26/ic_launcher[_round].xml` and the manifest needed no changes; monochrome
+  layer (`icon_plane`) left as-is.
+- `ic_launcher_sa` (AppStandalone) and the `_sa` foreground/background layers still hold the
+  old art — not part of the `TMessagesProj:assembleRelease` build path.
